@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sehatku Case Study | Erlangga Mandala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same studio voice as the home page, longer read
+   IDEA: a case study laid out like the designer's Figma frame, numbered chapters 01–10
+   PICTURE: mockup slots (to be filled with real screens), stat cards, the dark process band
+   COLOUR and TYPE: home tokens only: ink #0A0A0A, grey #404040, line #E0E0E0, surface #F5F5F5, primary #FF7700 (+8% tint), green #04CA6E; Plus Jakarta Sans
+   LAYOUT: 1239px content, 100px side padding at desktop; two-column chapter intros stack under 900px */
+:root{color-scheme:light;--ink:#0a0a0a;--grey:#404040;--line:#e0e0e0;--soft:#f5f5f5;--ph:#d9d9d9;--photo:#e1e4e6;--orange:#ff7700;--tint:#fff4ea;--tint-line:#ffd3ad;--blue:#1861ff;--green:#04ca6e;--pad:clamp(24px,7vw,100px);--navh:56px;--navtop:16px;--navspace:calc(var(--navh) + var(--navtop) * 2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navspace) + 8px)}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1439px;margin:0 auto;padding-inline:var(--pad)}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:100px;font-weight:600;transition:transform .15s,background .15s}
+.js [data-rv]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js [data-rv].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js [data-rv]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");setTimeout(()=>document.querySelectorAll("[data-rv]").forEach(e=>e.classList.add("in")),4000)</script>
+<div id="navSentinel" style="position:absolute;top:0;left:0;height:24px;width:1px;pointer-events:none" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<style>
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--orange);transform-origin:left;transform:scaleX(0);z-index:30}
+.nav{position:fixed;top:var(--navtop);left:0;right:0;z-index:20;pointer-events:none;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.nav.hide{transform:translateY(calc(-100% - var(--navtop) - 8px))}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.glass{pointer-events:auto;height:var(--navh);display:flex;align-items:center;border-radius:100px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(10,10,10,.08);transition:box-shadow .3s,background .3s}
+.nav.scrolled .glass{background:rgba(255,255,255,.82);box-shadow:0 10px 30px -12px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.06)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.nav.scrolled .glass{background:rgba(255,255,255,.97)}}
+@media (prefers-reduced-transparency:reduce){.glass,.nav.scrolled .glass{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.logo{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;padding:0 20px 0 9px;white-space:nowrap}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--orange);flex:none}
+.links{position:relative;gap:4px;padding:6px;font-weight:500}
+.links a{position:relative;z-index:1;display:flex;align-items:center;height:44px;padding:0 18px;border-radius:100px;transition:color .25s;white-space:nowrap}
+.links a.on{background:var(--orange);color:#fff;box-shadow:0 6px 16px -6px rgba(255,119,0,.6)}
+.links a:not(.on):hover{color:var(--orange)}
+.right{gap:10px;padding:0 6px 0 8px}
+.cv{background:var(--orange);color:#fff;font-size:14px;height:44px;padding:0 18px;white-space:nowrap}
+.cv:hover{background:#e86c00}
+.lang{display:flex;padding:3px;border-radius:100px;background:rgba(10,10,10,.05)}
+.lang button{border:0;background:none;font-size:13px;font-weight:600;color:var(--grey);min-width:40px;height:38px;border-radius:100px;transition:background .25s,color .25s}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px;border-radius:50%}
+.sheet{display:none}
+main{padding-top:var(--navspace)}
+@media (max-width:1199px){.logo span{display:none}.logo{padding:0 9px}.links a{padding:0 14px}}
+@media (max-width:899px){
+  :root{--navh:52px;--navtop:12px}
+  .links,.nav .right .cv{display:none}
+  .glass{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .logo{padding:0 7px}.logo i{width:36px;height:36px}.lang button{height:34px;min-width:38px}
+  .burger{display:grid;place-items:center}.right{padding:0 4px 0 7px;gap:4px}
+  .sheet{position:fixed;top:calc(var(--navspace) - 4px);left:12px;right:12px;pointer-events:auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:12px 20px 20px;flex-direction:column;box-shadow:0 24px 48px -16px rgba(0,0,0,.25)}
+  .sheet.open{display:flex}
+  .sheet a{padding:14px 4px;font-size:18px;font-weight:500;border-bottom:1px solid var(--soft)}
+  .sheet .cv{margin-top:16px;justify-content:center;height:50px;font-size:16px;border:0}
+}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo glass" href="index.html"><i aria-hidden="true"></i><span>Erlangga Mandala</span></a>
+    <nav class="links glass" aria-label="Main">
+      <a href="index.html#karya" class="on" aria-current="page" data-id="Studi Kasus">Case Studies</a><a href="index.html#layanan" data-id="Layanan">Services</a><a href="index.html#tentang" data-id="Tentang">About</a><a href="#kontak" data-id="Kontak">Contact</a>
+    </nav>
+    <div class="right glass"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button></div>
+    <a class="pill cv" href="#kontak">Download CV</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  </div>
+  <nav class="sheet" id="sheet" aria-label="Mobile menu">
+    <a href="index.html#karya" data-id="Studi Kasus">Case Studies</a><a href="index.html#layanan" data-id="Layanan">Services</a><a href="index.html#tentang" data-id="Tentang">About</a><a href="#kontak" data-id="Kontak">Contact</a>
+    <a class="pill cv" href="#kontak">Download CV</a>
+  </nav>
+</header>
+
+<main id="top">
+<style>
+/* shared chapter pieces */
+.sec{padding-block:96px}
+.sec.soft{background:var(--soft)}
+.sh{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:48px}
+.sh b{font-weight:600}.sh b em{font-style:normal;color:var(--orange)}
+.sh span{color:var(--grey);text-align:right}
+.two{display:grid;grid-template-columns:471fr 704fr;gap:64px;margin-bottom:48px}
+h2{font-size:40px;line-height:1.25;font-weight:600;margin:0;letter-spacing:-.01em}
+.two p{margin:0 0 16px;font-size:18px;line-height:1.6;color:var(--grey)}.two p:last-child{margin:0}
+h3.sub{font-size:22px;font-weight:600;margin:48px 0 24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.box{background:var(--soft);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.box h4{font-size:20px;font-weight:600;margin:0;line-height:1.25}
+.box p{margin:0;color:var(--grey);line-height:1.6}
+.num{width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center;flex:none}
+.num.t{width:40px;height:40px;background:var(--tint);color:var(--orange)}
+.lab{font-size:14px;font-weight:600;color:var(--orange)}
+.mut{font-size:14px;font-weight:600;color:var(--grey)}
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:1px solid var(--line);border-radius:100px;background:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.chip.hot{background:var(--tint);border-color:var(--tint-line);color:var(--orange)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.ph{position:relative;border-radius:16px;background:var(--soft);display:grid;place-items:center;color:var(--grey);font-size:14px;font-weight:500;overflow:hidden}
+.ph.photo{background:var(--photo)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:220% 100%;animation:shimmer 2.8s ease-in-out infinite}
+@keyframes shimmer{from{background-position:130% 0}to{background-position:-30% 0}}
+.ph span{position:relative;z-index:1}
+@media (max-width:899px){.two{grid-template-columns:1fr;gap:16px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){
+  .sec{padding-block:56px}.sh{flex-direction:column;gap:4px;margin-bottom:28px}.sh span{text-align:left}
+  h2{font-size:28px}.two p{font-size:16px}.two{margin-bottom:32px}
+  .g3,.g4{grid-template-columns:1fr;gap:16px}.box{padding:22px}h3.sub{font-size:20px;margin:36px 0 18px}
+}
+</style>
+
+<style>
+.hero{padding-block:56px 72px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--grey);min-height:44px;transition:color .2s,gap .2s}
+.back:hover{color:var(--orange);gap:12px}
+.hero .chips{margin:8px 0 32px}
+.hero h1{font-size:56px;line-height:1.15;font-weight:700;margin:0 0 32px;max-width:17ch;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.lead{font-size:18px;line-height:1.6;color:var(--grey);max-width:743px;margin:0 0 32px}
+.hero .ph{aspect-ratio:1239/644}
+.metas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.metas small{display:block;font-size:14px;color:var(--grey);margin-bottom:6px}
+.metas b{font-weight:600}
+@media (max-width:899px){.metas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.hero{padding-block:32px 48px}.hero h1{font-size:34px}.lead{font-size:16px}.hero .ph{aspect-ratio:4/3}}
+</style>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <a class="back" href="index.html#karya" data-rv><span aria-hidden="true">←</span> <span data-id="Kembali ke Karya">Back to Work</span></a>
+    <div class="chips" data-rv><span class="chip">Mobile App</span><span class="chip" data-id="Kesehatan">Healthcare</span><span class="chip">2026</span></div>
+    <h1 id="h1" data-rv data-id="Sehatku: booking klinik kini selesai dalam &lt;em&gt;60 detik&lt;/em&gt;">Sehatku: clinic booking now done in <em>60 seconds</em></h1>
+    <p class="lead" data-rv data-id="Studi kasus redesign aplikasi booking untuk 40+ klinik mitra, mulai dari riset pengguna hingga peluncuran. Fokusnya memangkas langkah dan kebingungan saat memilih jadwal dokter.">A redesign of the booking app used by 40+ partner clinics, from user research to launch. The focus: fewer steps and less confusion when choosing a doctor’s schedule.</p>
+    <div class="ph photo" data-rv><span data-id="Mockup utama proyek">Main project mockup</span></div>
+    <div class="metas" data-rv>
+      <div><small data-id="Klien">Client</small><b>PT Sehat Bersama</b></div>
+      <div><small data-id="Peran">Role</small><b>Lead Product Designer</b></div>
+      <div><small data-id="Durasi">Duration</small><b data-id="12 minggu">12 weeks</b></div>
+      <div><small>Platform</small><b>iOS &amp; Android</b></div>
+      <div><small>Tools</small><b>Figma, FigJam, Maze</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.stat{background:var(--soft);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.stat::before{content:"";width:32px;height:4px;border-radius:2px;background:var(--orange);transform-origin:left;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.7,.2,1) .3s}
+.stat.in::before,.no-js .stat::before{transform:none}
+.stat b{font-size:48px;line-height:1.2;font-weight:700}
+.stat span{color:var(--grey)}
+@media (max-width:767px){.stat b{font-size:40px}}
+</style>
+<section class="sec" id="ringkasan" aria-labelledby="s1">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>01</em> &nbsp;·&nbsp; <span data-id="Ringkasan">Summary</span></b><span data-id="Overview · Hasil">Overview · Results</span></div>
+    <div class="two"><h2 id="s1" data-rv data-id="Hasil dalam satu pandangan">Results at a glance</h2><div data-rv><p data-id="Dalam 12 minggu, alur booking dirombak dari 7 langkah menjadi 3 langkah. Setelah rilis, pasien lebih jarang menelepon CS dan klinik mendapat lebih banyak booking terkonfirmasi.">In 12 weeks, the booking flow went from 7 steps to 3. After launch, patients called support less often and clinics received more confirmed bookings.</p></div></div>
+    <div class="g3">
+      <div class="stat" data-rv><b data-count="38" data-pre="+" data-suf="%">+38%</b><span data-id="Booking selesai tanpa bantuan CS">Bookings completed without support</span></div>
+      <div class="stat" data-rv><b data-id="60 dtk">60 sec</b><span data-id="Rata-rata waktu booking, sebelumnya 4 menit">Average booking time, down from 4 minutes</span></div>
+      <div class="stat" data-rv><b>4.8/5</b><span data-id="Rating aplikasi setelah rilis">App rating after launch</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.problem{display:flex;background:var(--tint);border-radius:16px;overflow:hidden}
+.problem::before{content:"";width:6px;background:var(--orange);flex:none}
+.problem div{padding:32px;display:flex;flex-direction:column;gap:12px}
+.problem q{font-size:26px;line-height:1.4;font-weight:500;quotes:"“" "”"}
+@media (max-width:767px){.problem div{padding:22px}.problem q{font-size:20px}}
+</style>
+<section class="sec" id="latar" aria-labelledby="s2">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>02</em> &nbsp;·&nbsp; <span data-id="Latar belakang">Background</span></b><span data-id="Konteks · Masalah · Tujuan">Context · Problem · Goals</span></div>
+    <div class="two"><h2 id="s2" data-rv data-id="Konteks &amp; masalah">Context &amp; problem</h2><div data-rv>
+      <p data-id="Sehatku adalah aplikasi booking yang dipakai lebih dari 40 klinik. Aplikasi lama tumbuh tanpa arah desain yang jelas, sehingga jadwal dokter sulit ditemukan dan proses booking terasa panjang.">Sehatku is a booking app used by more than 40 clinics. The old app grew without a clear design direction, so doctors’ schedules were hard to find and booking felt long.</p>
+      <p data-id="Akibatnya, banyak pasien menyerah di tengah jalan dan memilih menelepon CS. Ini membebani tim klinik dan membuat data booking tidak tercatat rapi.">As a result, many patients gave up halfway and phoned support instead. That overloaded clinic staff and left booking data incomplete.</p></div></div>
+    <div class="problem" data-rv><div><span class="lab">Problem statement</span><q data-id="Pasien kesulitan menemukan jadwal dokter yang tersedia, sehingga 6 dari 10 booking berakhir lewat telepon ke CS.">Patients struggle to find available doctor schedules, so 6 out of 10 bookings end with a phone call to support.</q></div></div>
+    <h3 class="sub" data-rv data-id="Tujuan proyek">Project goals</h3>
+    <div class="g3">
+      <div class="box" data-rv><span class="num">1</span><h4 data-id="Percepat booking">Faster booking</h4><p data-id="Pasien bisa booking dalam kurang dari 1 menit.">Patients can book in under a minute.</p></div>
+      <div class="box" data-rv><span class="num">2</span><h4 data-id="Kurangi beban CS">Lighter support load</h4><p data-id="Turunkan panggilan terkait booking hingga 30%.">Cut booking-related calls by up to 30%.</p></div>
+      <div class="box" data-rv><span class="num">3</span><h4 data-id="Bangun fondasi desain">A design foundation</h4><p data-id="Siapkan design system agar fitur baru tetap konsisten.">Set up a design system so new features stay consistent.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.member{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:16px}
+.member i{width:40px;height:40px;border-radius:50%;background:var(--photo);flex:none}
+.member b{display:block;font-weight:600}.member small{font-size:14px;color:var(--grey)}
+.two .chips{margin-top:16px}
+@media (max-width:899px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.team{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="peran" aria-labelledby="s3">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>03</em> &nbsp;·&nbsp; <span data-id="Peran &amp; tim">Role &amp; team</span></b><span data-id="Kolaborasi">Collaboration</span></div>
+    <div class="two"><h2 id="s3" data-rv data-id="Peran saya &amp; tim">My role &amp; the team</h2><div data-rv>
+      <p data-id="Saya memimpin desain dari riset hingga handoff, bekerja erat dengan product manager dan engineer di setiap sprint.">I led design from research to handoff, working closely with the product manager and engineers every sprint.</p>
+      <div class="chips"><span class="chip">UX Research</span><span class="chip">Information Architecture</span><span class="chip">UI Design</span><span class="chip">Design System</span><span class="chip">Usability Testing</span></div></div></div>
+    <div class="team">
+      <div class="member" data-rv><i aria-hidden="true"></i><div><b data-id="Aku">Me</b><small>Product Designer</small></div></div>
+      <div class="member" data-rv><i aria-hidden="true"></i><div><b>Rina</b><small>Product Manager</small></div></div>
+      <div class="member" data-rv><i aria-hidden="true"></i><div><b>Dimas</b><small>Mobile Engineer</small></div></div>
+      <div class="member" data-rv><i aria-hidden="true"></i><div><b>Sari</b><small>QA Engineer</small></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dark{background:var(--ink);color:#fff}
+.dark .sh{border-color:#404040}.dark .sh span,.dark .two p{color:#e0e0e0}
+.step{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-4px);border-color:var(--orange)}
+.step .top{display:flex;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid #404040}
+.step h4{margin:0;font-size:20px;font-weight:600}.step small{color:#e0e0e0;font-size:14px}
+.step ul{margin:0;padding:0 0 0 18px;color:#e0e0e0;display:grid;gap:8px}
+.step li::marker{color:var(--orange)}
+</style>
+<section class="sec dark" id="proses" aria-labelledby="s4">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>04</em> &nbsp;·&nbsp; <span data-id="Proses">Process</span></b><span>Discover → Test</span></div>
+    <div class="two"><h2 id="s4" data-rv data-id="Lingkup pekerjaan">Scope of work</h2><div data-rv><p data-id="Pekerjaan dibagi menjadi empat tahap selama 12 minggu. Setiap tahap ditutup dengan review bersama tim agar keputusan desain selalu berbasis data.">The work ran in four phases over 12 weeks. Each phase closed with a team review, so design decisions stayed grounded in data.</p></div></div>
+    <div class="g4">
+      <div class="step" data-rv><div class="top"><span class="num">1</span><div><h4>Discover</h4><small data-id="Minggu 1–3">Weeks 1–3</small></div></div><ul><li data-id="Wawancara pengguna">User interviews</li><li data-id="Analisis kompetitor">Competitor analysis</li><li data-id="Audit aplikasi lama">Audit of the old app</li></ul></div>
+      <div class="step" data-rv><div class="top"><span class="num">2</span><div><h4>Define</h4><small data-id="Minggu 4–5">Weeks 4–5</small></div></div><ul><li>Persona &amp; journey map</li><li>Problem statement</li><li>Information architecture</li></ul></div>
+      <div class="step" data-rv><div class="top"><span class="num">3</span><div><h4>Design</h4><small data-id="Minggu 6–10">Weeks 6–10</small></div></div><ul><li>Wireframe &amp; prototype</li><li>High-fidelity UI</li><li>Design system</li></ul></div>
+      <div class="step" data-rv><div class="top"><span class="num">4</span><div><h4>Test</h4><small data-id="Minggu 11–12">Weeks 11–12</small></div></div><ul><li>Usability testing</li><li data-id="Iterasi desain">Design iterations</li><li data-id="Handoff ke engineer">Handoff to engineers</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rstat{padding-top:12px;border-top:1px solid var(--line)}
+.rstat b{display:block;font-size:56px;line-height:1.25;font-weight:700}
+.rstat span{color:var(--grey)}
+.tbl{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.tbl th,.tbl td{padding:16px 24px;border-bottom:1px solid var(--line);text-align:center}
+.tbl th:first-child,.tbl td:first-child{text-align:left;width:28%}
+.tbl thead th{background:var(--soft);color:var(--grey);font-weight:600}
+.tbl tbody th{font-weight:600}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+.tbl tr.us{background:var(--tint)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--orange);vertical-align:middle}
+.dot.no{background:none;border:1.5px solid #8a8a8a}
+.legend{display:flex;gap:16px;margin-top:16px;font-size:14px;color:var(--grey)}
+.legend span{display:flex;align-items:center;gap:8px}.legend .dot{width:12px;height:12px}
+.scroll{overflow-x:auto}
+@media (max-width:767px){.rstat b{font-size:44px}}
+</style>
+<section class="sec" id="riset" aria-labelledby="s5">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>05</em> &nbsp;·&nbsp; <span data-id="Riset">Research</span></b><span data-id="Wawancara · Survei · Kompetitor">Interviews · Survey · Competitors</span></div>
+    <div class="two"><h2 id="s5" data-rv data-id="Riset &amp; temuan">Research &amp; findings</h2><div data-rv><p data-id="Riset dilakukan untuk memahami kenapa pasien meninggalkan proses booking. Kami menggabungkan wawancara, survei, dan analisis kompetitor.">The research set out to learn why patients abandoned booking. We combined interviews, a survey and a competitor analysis.</p></div></div>
+    <div class="g3">
+      <div class="rstat" data-rv><b data-count="12">12</b><span data-id="Wawancara pengguna">User interviews</span></div>
+      <div class="rstat" data-rv><b data-count="86">86</b><span data-id="Responden survei">Survey respondents</span></div>
+      <div class="rstat" data-rv><b data-count="5">5</b><span data-id="Kompetitor dianalisis">Competitors analysed</span></div>
+    </div>
+    <h3 class="sub" data-rv data-id="Analisis kompetitor">Competitor analysis</h3>
+    <div class="tbl scroll" data-rv><table>
+      <thead><tr><th scope="col" data-id="Aplikasi">App</th><th scope="col" data-id="Jadwal real-time">Real-time schedule</th><th scope="col" data-id="Pilih dokter">Choose doctor</th><th scope="col" data-id="Pengingat">Reminders</th><th scope="col" data-id="Bayar di app">In-app payment</th></tr></thead>
+      <tbody>
+        <tr class="us"><th scope="row" data-id="Sehatku (baru)">Sehatku (new)</th><td><i class="dot" role="img" aria-label="Yes"></i></td><td><i class="dot" role="img" aria-label="Yes"></i></td><td><i class="dot" role="img" aria-label="Yes"></i></td><td><i class="dot" role="img" aria-label="Yes"></i></td></tr>
+        <tr><th scope="row" data-id="Kompetitor A">Competitor A</th><td><i class="dot" role="img" aria-label="Yes"></i></td><td><i class="dot no" role="img" aria-label="No"></i></td><td><i class="dot" role="img" aria-label="Yes"></i></td><td><i class="dot no" role="img" aria-label="No"></i></td></tr>
+        <tr><th scope="row" data-id="Kompetitor B">Competitor B</th><td><i class="dot no" role="img" aria-label="No"></i></td><td><i class="dot" role="img" aria-label="Yes"></i></td><td><i class="dot" role="img" aria-label="Yes"></i></td><td><i class="dot no" role="img" aria-label="No"></i></td></tr>
+        <tr><th scope="row" data-id="Kompetitor C">Competitor C</th><td><i class="dot no" role="img" aria-label="No"></i></td><td><i class="dot no" role="img" aria-label="No"></i></td><td><i class="dot no" role="img" aria-label="No"></i></td><td><i class="dot" role="img" aria-label="Yes"></i></td></tr>
+      </tbody></table></div>
+    <div class="legend"><span><i class="dot"></i><em style="font-style:normal" data-id="Tersedia">Available</em></span><span><i class="dot no"></i><em style="font-style:normal" data-id="Tidak tersedia">Not available</em></span></div>
+    <h3 class="sub" data-rv data-id="Temuan kunci">Key findings</h3>
+    <div class="g3">
+      <div class="box" data-rv><span class="num t">1</span><h4 data-id="Jadwal tersembunyi">Hidden schedules</h4><p data-id="Pasien harus membuka 3 halaman berbeda hanya untuk melihat jadwal dokter.">Patients had to open 3 different pages just to see a doctor’s schedule.</p></div>
+      <div class="box" data-rv><span class="num t">2</span><h4 data-id="Istilah membingungkan">Confusing terms</h4><p data-id="Label seperti “Poli” dan “Slot” tidak dipahami oleh 7 dari 12 partisipan.">Labels like “Poli” and “Slot” were unclear to 7 of 12 participants.</p></div>
+      <div class="box" data-rv><span class="num t">3</span><h4 data-id="Tidak ada kepastian">No certainty</h4><p data-id="Tanpa konfirmasi instan, pasien ragu booking-nya berhasil dan memilih menelepon.">Without instant confirmation, patients doubted their booking went through and called instead.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.persona{display:grid;grid-template-columns:446fr 745fr;gap:48px;align-items:start}
+.persona .ph{min-height:460px}
+.persona .pc{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.persona blockquote{margin:0;font-size:20px;font-weight:500;font-style:italic;color:var(--grey);line-height:1.5}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%}
+.pcard{background:#fff;border-radius:16px;padding:20px}
+.pcard b{display:block;margin-bottom:10px}
+.pcard ul{margin:0;padding-left:18px;font-size:14px;color:var(--grey);display:grid;gap:8px}
+.pcard li::marker{color:var(--orange)}
+@media (max-width:899px){.persona{grid-template-columns:1fr}.persona .ph{min-height:300px}}
+@media (max-width:767px){.pcards{grid-template-columns:1fr}.persona blockquote{font-size:18px}}
+</style>
+<section class="sec soft" id="persona" aria-labelledby="s5b">
+  <div class="wrap persona">
+    <div class="ph photo" data-rv><span data-id="Foto persona">Persona photo</span></div>
+    <div class="pc">
+      <span class="chip" data-rv data-id="Persona utama">Primary persona</span>
+      <h2 id="s5b" data-rv data-id="Rina, 34 — karyawan &amp; ibu dua anak">Rina, 34 — office worker &amp; mother of two</h2>
+      <blockquote data-rv data-id="“Saya cuma mau tahu dokter anak saya ada jam berapa, tanpa harus telepon dan menunggu.”">“I just want to know when my child’s doctor is available, without calling and waiting.”</blockquote>
+      <div class="pcards">
+        <div class="pcard" data-rv><b data-id="Tujuan">Goals</b><ul><li data-id="Booking cepat di sela jam kerja">Book quickly during work breaks</li><li data-id="Tahu jadwal dokter favorit">Know her preferred doctor’s schedule</li></ul></div>
+        <div class="pcard" data-rv><b data-id="Frustrasi">Frustrations</b><ul><li data-id="Harus telepon dan menunggu">Having to call and wait</li><li data-id="Tidak yakin booking berhasil">Unsure if the booking worked</li></ul></div>
+        <div class="pcard" data-rv><b data-id="Kebutuhan">Needs</b><ul><li data-id="Jadwal yang selalu terbaru">Always up-to-date schedules</li><li data-id="Pengingat sebelum jadwal">Reminders before the visit</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.hmw{border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s,transform .25s}
+.hmw:hover{border-color:var(--orange);transform:translateY(-3px)}
+.hmw p{margin:0;font-size:20px;font-weight:500;line-height:1.4}
+.flow{min-height:496px}
+.wires .ph{aspect-ratio:291/582}
+@media (max-width:767px){.flow{min-height:260px}.wires{grid-template-columns:repeat(2,minmax(0,1fr))}.hmw p{font-size:18px}}
+</style>
+<section class="sec" id="definisi" aria-labelledby="s6">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>06</em> &nbsp;·&nbsp; <span data-id="Definisi &amp; ide">Define &amp; ideate</span></b><span>How Might We · Flow · Wireframe</span></div>
+    <div class="two"><h2 id="s6" data-rv data-id="Dari temuan ke ide">From findings to ideas</h2><div data-rv><p data-id="Temuan riset diterjemahkan menjadi pertanyaan “Bagaimana kita bisa…” untuk mengarahkan eksplorasi ide, lalu divalidasi lewat user flow dan wireframe.">Research findings became “How might we…” questions that guided ideation, then got validated through user flows and wireframes.</p></div></div>
+    <div class="g3">
+      <div class="hmw" data-rv><span class="lab">01</span><p data-id="Bagaimana kita bisa menampilkan jadwal dokter sejak layar pertama?">How might we show doctors’ schedules from the very first screen?</p></div>
+      <div class="hmw" data-rv><span class="lab">02</span><p data-id="Bagaimana kita bisa memakai bahasa yang dimengerti semua pasien?">How might we use language every patient understands?</p></div>
+      <div class="hmw" data-rv><span class="lab">03</span><p data-id="Bagaimana kita bisa memberi kepastian booking secara instan?">How might we give instant certainty that a booking went through?</p></div>
+    </div>
+    <h3 class="sub" data-rv>User flow &amp; information architecture</h3>
+    <div class="ph flow" data-rv><span data-id="Diagram user flow / IA">User flow / IA diagram</span></div>
+    <h3 class="sub" data-rv>Wireframe</h3>
+    <div class="g4 wires">
+      <div class="ph" data-rv><span>Wireframe 1</span></div><div class="ph" data-rv><span>Wireframe 2</span></div><div class="ph" data-rv><span>Wireframe 3</span></div><div class="ph" data-rv><span>Wireframe 4</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
+.sys .box{gap:16px}
+.aa{font-size:140px;line-height:1;font-weight:700;margin:4px 0}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sw div{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.sw i{height:120px;border-radius:12px;margin-bottom:6px;transition:transform .3s}
+.sw div:hover i{transform:translateY(-4px)}
+.sw small{font-size:12px;font-weight:400;color:var(--grey)}
+.show{display:grid;grid-template-columns:520fr 655fr;gap:64px;align-items:center;margin-bottom:48px}
+.show.rev{grid-template-columns:655fr 520fr}
+.show .ph{min-height:598px}
+.ann{display:flex;flex-direction:column;gap:16px}
+.ann h3{font-size:32px;font-weight:600;margin:0;line-height:1.25}
+.ann p{margin:0;font-size:18px;line-height:1.6;color:var(--grey)}
+.ann ul{margin:0;padding-left:20px;display:grid;gap:12px;font-weight:500}
+.ann li::marker{color:var(--orange)}
+.allscreens{min-height:558px}
+@media (max-width:899px){.sys,.show,.show.rev{grid-template-columns:1fr;gap:28px}.show.rev .ann{order:2}.show .ph{min-height:380px}.allscreens{min-height:320px}}
+@media (max-width:767px){.aa{font-size:96px}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.sw i{height:80px}.ann h3{font-size:24px}.ann p{font-size:16px}}
+</style>
+<section class="sec" id="desain" aria-labelledby="s7">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>07</em> &nbsp;·&nbsp; <span data-id="Desain">Design</span></b><span>UI · Design System</span></div>
+    <div class="two"><h2 id="s7" data-rv data-id="Desain final">Final design</h2><div data-rv><p data-id="Desain akhir mengutamakan kejelasan: jadwal dokter tampil sejak awal, bahasa disederhanakan, dan setiap langkah booking memberi umpan balik yang jelas.">The final design puts clarity first: schedules show up front, the language is simpler, and every booking step gives clear feedback.</p></div></div>
+    <div class="sys">
+      <div class="box" data-rv><span class="mut" data-id="Tipografi">Typography</span><div class="aa">Aa</div><h4>Plus Jakarta Sans</h4><p>Regular · Medium · SemiBold · Bold</p></div>
+      <div class="box" data-rv><span class="mut" data-id="Warna">Colour</span>
+        <div class="sw">
+          <div><i style="background:#ff7700"></i>Primary<small>#FF7700</small></div>
+          <div><i style="background:#0a0a0a"></i><span data-id="Teks">Text</span><small>#0A0A0A</small></div>
+          <div><i style="background:#404040"></i><span data-id="Sekunder">Secondary</span><small>#404040</small></div>
+          <div><i style="background:#f5f5f5;box-shadow:inset 0 0 0 1px #e0e0e0"></i>Surface<small>#F5F5F5</small></div>
+          <div><i style="background:#04ca6e"></i><span data-id="Sukses">Success</span><small>#04CA6E</small></div>
+        </div></div>
+    </div>
+    <div class="show">
+      <div class="ph" data-rv><span data-id="Layar: Jadwal dokter real-time">Screen: real-time doctor schedule</span></div>
+      <div class="ann" data-rv><span class="lab" data-id="Fitur 01">Feature 01</span><h3 data-id="Jadwal dokter real-time">Real-time doctor schedules</h3><p data-id="Jadwal semua dokter tampil di beranda dan diperbarui otomatis, jadi pasien langsung tahu slot mana yang masih kosong.">Every doctor’s schedule shows on the home screen and updates automatically, so patients see open times right away.</p><ul><li data-id="Filter berdasarkan spesialis &amp; jam">Filter by specialty &amp; time</li><li data-id="Slot penuh ditandai dengan jelas">Full slots are clearly marked</li></ul></div>
+    </div>
+    <div class="show rev">
+      <div class="ann" data-rv><span class="lab" data-id="Fitur 02">Feature 02</span><h3 data-id="Booking dalam 3 langkah">Booking in 3 steps</h3><p data-id="Pilih dokter, pilih jam, konfirmasi. Ringkasan booking dan pengingat langsung dikirim setelah selesai.">Pick a doctor, pick a time, confirm. A booking summary and reminder go out as soon as it’s done.</p><ul><li data-id="Konfirmasi instan di layar">Instant on-screen confirmation</li><li data-id="Pengingat H-1 lewat notifikasi">Reminder notification a day before</li></ul></div>
+      <div class="ph" data-rv><span data-id="Layar: Booking dalam 3 langkah">Screen: booking in 3 steps</span></div>
+    </div>
+    <div class="ph photo allscreens" data-rv><span data-id="Showcase semua layar">All screens showcase</span></div>
+  </div>
+</section>
+
+<style>
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
+.cmp>div{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cmp .ph{width:100%;min-height:455px}
+.iter hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+.iter p{color:var(--ink)}
+@media (max-width:767px){.cmp{grid-template-columns:1fr}.cmp .ph{min-height:280px}}
+</style>
+<section class="sec" id="testing" aria-labelledby="s8">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>08</em> &nbsp;·&nbsp; <span data-id="Testing &amp; iterasi">Testing &amp; iteration</span></b><span>Usability Test</span></div>
+    <div class="two"><h2 id="s8" data-rv data-id="Testing &amp; iterasi">Testing &amp; iteration</h2><div data-rv><p data-id="Prototype diuji oleh 8 partisipan menggunakan Maze. Tingkat keberhasilan tugas naik dari 62% menjadi 94% setelah dua putaran iterasi.">Eight participants tested the prototype in Maze. Task success rose from 62% to 94% after two rounds of iteration.</p></div></div>
+    <div class="cmp">
+      <div data-rv><span class="chip" data-id="Sebelum">Before</span><div class="ph"><span data-id="Layar sebelum">Before screen</span></div></div>
+      <div data-rv><span class="chip hot" data-id="Sesudah">After</span><div class="ph"><span data-id="Layar sesudah">After screen</span></div></div>
+    </div>
+    <div class="g3">
+      <div class="box iter" data-rv><span class="mut" data-id="Temuan">Finding</span><p data-id="Partisipan tidak sadar filter bisa digeser.">Participants didn’t notice the filter could be swiped.</p><hr><span class="lab" data-id="Perubahan">Change</span><p data-id="Filter diubah jadi chip yang selalu terlihat.">The filter became always-visible chips.</p></div>
+      <div class="box iter" data-rv><span class="mut" data-id="Temuan">Finding</span><p data-id="Label “Slot” membuat bingung.">The “Slot” label confused people.</p><hr><span class="lab" data-id="Perubahan">Change</span><p data-id="Diganti menjadi “Jam tersedia”.">Renamed to “Available times”.</p></div>
+      <div class="box iter" data-rv><span class="mut" data-id="Temuan">Finding</span><p data-id="Pasien ragu booking sudah masuk.">Patients weren’t sure the booking went through.</p><hr><span class="lab" data-id="Perubahan">Change</span><p data-id="Ditambah layar konfirmasi dan kode booking.">Added a confirmation screen and booking code.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.big b{display:block;font-size:64px;line-height:1.25;font-weight:700}
+.big span{color:var(--grey)}
+.cq{background:#fff;border-radius:16px;padding:40px;margin-top:48px;display:flex;flex-direction:column;gap:24px}
+.cq q{font-size:28px;font-weight:500;line-height:1.4;quotes:"“" "”"}
+.auth{display:flex;gap:12px;align-items:center}.auth i{width:48px;height:48px;border-radius:50%;background:var(--photo);flex:none}
+.auth b{display:block;font-weight:600}.auth small{font-size:14px;color:var(--grey)}
+@media (max-width:767px){.big b{font-size:48px}.cq{padding:24px}.cq q{font-size:20px}}
+</style>
+<section class="sec soft" id="hasil" aria-labelledby="s9">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>09</em> &nbsp;·&nbsp; <span data-id="Hasil &amp; dampak">Results &amp; impact</span></b><span data-id="3 bulan setelah rilis">3 months after launch</span></div>
+    <h2 id="s9" data-rv data-id="Hasil &amp; dampak" style="margin-bottom:48px">Results &amp; impact</h2>
+    <div class="g3 big">
+      <div data-rv><b data-count="38" data-pre="+" data-suf="%">+38%</b><span data-id="Booking selesai tanpa bantuan CS">Bookings completed without support</span></div>
+      <div data-rv><b data-count="45" data-pre="−" data-suf="%">−45%</b><span data-id="Panggilan CS terkait booking">Booking-related support calls</span></div>
+      <div data-rv><b data-count="94" data-suf="%">94%</b><span data-id="Tingkat keberhasilan tugas saat usability test">Task success in usability testing</span></div>
+    </div>
+    <figure class="cq" data-rv style="margin-inline:0"><q data-id="Tim kami merasakan langsung perbedaannya. Antrean telepon berkurang drastis dan pasien jauh lebih mandiri saat booking.">Our team felt the difference right away. Phone queues dropped sharply and patients book far more independently.</q>
+      <figcaption class="auth"><i aria-hidden="true"></i><div><b>dr. Andi Pratama</b><small data-id="Direktur Operasional, PT Sehat Bersama">Director of Operations, PT Sehat Bersama</small></div></figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="pembelajaran" aria-labelledby="s10">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>10</em> &nbsp;·&nbsp; <span data-id="Pembelajaran">Learnings</span></b><span data-id="Refleksi">Reflection</span></div>
+    <h2 id="s10" data-rv data-id="Yang saya pelajari" style="margin-bottom:48px">What I learned</h2>
+    <div class="g3">
+      <div class="box" data-rv><span class="lab">01</span><h4 data-id="Libatkan engineer sejak awal">Bring engineers in early</h4><p data-id="Diskusi teknis di minggu pertama mencegah redesain besar di akhir proyek.">Technical discussions in week one prevented a major redesign at the end.</p></div>
+      <div class="box" data-rv><span class="lab">02</span><h4 data-id="Bahasa adalah bagian dari desain">Language is part of the design</h4><p data-id="Mengganti satu label bisa berdampak sebesar mengganti satu layar.">Changing one label can matter as much as changing a whole screen.</p></div>
+      <div class="box" data-rv><span class="lab">03</span><h4 data-id="Ukur sebelum dan sesudah">Measure before and after</h4><p data-id="Baseline metrik membuat dampak desain mudah dibuktikan ke klien.">A metric baseline makes design impact easy to prove to clients.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{padding-block:24px 96px}
+.next .mut{display:block;margin-bottom:24px}
+.ncard{display:grid;grid-template-columns:555fr 556fr;gap:48px;align-items:center;background:var(--soft);border-radius:24px;padding:40px;transition:transform .3s,box-shadow .3s}
+.ncard:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(0,0,0,.4)}
+.ncard .c{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.ncard h3{font-size:40px;font-weight:600;margin:0;line-height:1.25}
+.ncard p{margin:0;font-size:18px;color:var(--grey)}
+.nbtn{background:var(--orange);color:#fff;height:48px;padding:0 24px;font-size:16px}
+.ncard:hover .nbtn{background:#e86c00}
+.ncard .ph{min-height:320px;width:100%}
+.nimg{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--photo)}.nimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.ncard:hover .nimg img{transform:scale(1.03)}
+@media (max-width:899px){.ncard{grid-template-columns:1fr}.ncard .ph,.nimg{order:-1;min-height:220px}}
+@media (max-width:767px){.next{padding-block:8px 56px}.ncard{padding:20px;gap:20px}.ncard h3{font-size:26px}.ncard p{font-size:16px}}
+</style>
+<section class="next" aria-labelledby="nx">
+  <div class="wrap">
+    <span class="mut" data-id="Proyek berikutnya">Next project</span>
+    <a class="ncard" href="hai-mentor.html" data-rv>
+      <div class="c"><div class="chips"><span class="chip">Mobile App</span><span class="chip" data-id="Edukasi">Education</span></div>
+        <h3 id="nx">Hai Mentor</h3>
+        <p data-id="Aplikasi belajar private satu lawan satu dengan tutor, lengkap dengan rekaman di setiap sesi.">A one-on-one tutoring app where every session is recorded.</p>
+        <span class="pill nbtn" data-id="Lihat studi kasus →">View case study →</span></div>
+      <div class="nimg"><img src="img/hm/trio.webp" width="1200" height="900" loading="lazy" alt=""></div>
+    </a>
+  </div>
+</section>
+
+<style>
+.cta-dark{background:#404040;color:#fff;padding-block:80px;overflow:clip}
+.cta-dark .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.cd{display:flex;flex-direction:column;gap:32px;align-items:flex-start}
+.cd h2{font-size:40px;line-height:1.5;font-weight:400;color:#e0e0e0}
+.cd h2 b{font-weight:500;color:#fff}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%}
+.contact a{display:flex;gap:12px;align-items:flex-start}
+.contact i{width:56px;height:56px;border-radius:50%;background:#d9d9d9;flex:none}
+.contact b{display:block;font-size:18px;font-weight:500;margin-bottom:8px}
+.contact span{color:#e0e0e0;overflow-wrap:anywhere}
+.go{background:#fff;color:var(--ink);padding:14px 16px;height:60px;gap:16px}
+.go span{width:32px;height:32px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .2s}
+.go:hover span{transform:translateX(3px)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pics i{background:#d9d9d9;border-radius:16px;min-height:392px}
+@media (max-width:899px){.cta-dark .wrap{grid-template-columns:1fr}.pics{display:none}}
+@media (max-width:767px){.cta-dark{padding-block:48px}.cd h2{font-size:24px}.contact{grid-template-columns:1fr}.contact i{width:40px;height:40px}}
+</style>
+<section class="cta-dark" id="kontak" aria-labelledby="cd-h">
+  <div class="wrap">
+    <div class="cd">
+      <h2 id="cd-h" data-rv data-id="&lt;b&gt;Berpengalaman bekerja bersama brand dan founder.&lt;/b&gt; Siap mewujudkan ide bisnismu? Yuk, mulai diskusi."><b>Experienced in working with brands and founders.</b> Ready to bring your business idea to life? Let’s start the conversation.</h2>
+      <div class="contact" data-rv>
+        <a href="tel:+62895378244478"><i aria-hidden="true"></i><div><b data-id="Hubungi aku">Call me</b><span>+62 895 3782 444 78</span></div></a>
+        <a href="mailto:erlanggamandala13@gmail.com"><i aria-hidden="true"></i><div><b data-id="Kirim email">Send an email</b><span>erlanggamandala13@gmail.com</span></div></a>
+      </div>
+      <a class="pill go" data-rv href="mailto:erlanggamandala13@gmail.com"><em style="font-style:normal" data-id="Diskusikan proyekmu">Discuss your project</em><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10h12m0 0-3-3m3 3-3 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+    <div class="pics" aria-hidden="true"><i></i><i></i></div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--ink);color:#fff;padding-block:40px;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot small{color:#e0e0e0;font-size:14px}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap;font-weight:500}
+.foot nav a{transition:color .2s}.foot nav a:hover{color:var(--orange)}
+.foot .up{color:var(--orange)}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <small data-id="© 2026 Erlangga Mandala. Semua hak dilindungi.">© 2026 Erlangga Mandala. All rights reserved.</small>
+    <nav aria-label="Social">
+      <a href="https://dribbble.com/NestaMandala" target="_blank" rel="noopener">Dribbble</a><a href="https://www.behance.net/erlanggamandala" target="_blank" rel="noopener">Behance</a><a href="https://www.upwork.com/freelancers/~01c90cf891c070707c?mp_source=share" target="_blank" rel="noopener">Upwork</a><a href="https://www.instagram.com/nesta.ui/" target="_blank" rel="noopener">Instagram</a><a class="up" href="#top" data-id="Kembali ke atas ↑">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ---- language: English by default, shared with the home page ----
+  const els=[...document.querySelectorAll('[data-id]')];
+  els.forEach(e=>e.dataset.en=e.innerHTML);
+  const titles={en:'Sehatku Case Study | Erlangga Mandala',id:'Studi Kasus Sehatku | Erlangga Mandala'};
+  let lang='en';try{const v=localStorage.getItem('lang');if(v==='id'||v==='en')lang=v}catch(e){}
+  const apply=l=>{lang=l;document.documentElement.lang=l;document.title=titles[l];
+    els.forEach(e=>{e.innerHTML=l==='id'?e.dataset.id:e.dataset.en});
+    document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+    document.querySelectorAll('i.dot').forEach(d=>d.setAttribute('aria-label',d.classList.contains('no')?(l==='id'?'Tidak':'No'):(l==='id'?'Ya':'Yes')));
+    try{localStorage.setItem('lang',l)}catch(e){}};
+  apply(lang);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==lang)apply(b.dataset.lang)}));
+
+  // ---- mobile menu ----
+  const burger=document.getElementById('burger'), sheet=document.getElementById('sheet');
+  const setMenu=o=>{sheet.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')};
+  burger.addEventListener('click',()=>setMenu(!sheet.classList.contains('open')));
+  sheet.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open')){setMenu(false);burger.focus()}});
+
+  // ---- reveal on scroll, with a short stagger inside grids ----
+  document.querySelectorAll('.g3,.g4,.team,.pcards,.metas,.cmp').forEach(g=>[...g.querySelectorAll(':scope>[data-rv]')].forEach((c,i)=>c.style.setProperty('--d',(i*90)+'ms')));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('[data-rv]').forEach(el=>io.observe(el));
+
+  // ---- count up the headline numbers ----
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);if(reduce)return;
+    const b=e.target,n=+b.dataset.count,pre=b.dataset.pre||'',suf=b.dataset.suf||'',t0=performance.now();
+    const tick=t=>{const p=Math.min(1,(t-t0)/1300);b.textContent=pre+Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(b=>cio.observe(b));
+
+  // ---- floating pill: shadow off the top, hide after 100px down, show after 40px up ----
+  const nav=document.querySelector('.nav'), bar=document.getElementById('progress');
+  new IntersectionObserver(([e])=>nav.classList.toggle('scrolled',!e.isIntersecting)).observe(document.getElementById('navSentinel'));
+  let last=scrollY, run=0, lock=0;
+  document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){lock=performance.now()+1600;nav.classList.remove('hide')}});
+  const onScroll=()=>{const y=scrollY,d=y-last;last=y;run=(Math.sign(d)===Math.sign(run))?run+d:d;
+    if(performance.now()<lock){run=0;nav.classList.remove('hide')}
+    else if(sheet.classList.contains('open')||y<160)nav.classList.remove('hide');
+    else if(run>100)nav.classList.add('hide');else if(run<-40)nav.classList.remove('hide');
+    const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?y/h:0)+')'};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  nav.addEventListener('focusin',()=>nav.classList.remove('hide'));
+}
+</script>
+</body>
+</html>
