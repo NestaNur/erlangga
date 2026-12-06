@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hai Mentor Dashboard Case Study | Erlangga Mandala</title>
+<meta name="description" content="Hai Mentor Dashboard: the admin console behind the tutoring app, designed by Erlangga Mandala from a data audit to 37 screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: the same studio voice as the home page, longer read
+   IDEA: a case study laid out like the designer's Figma frame, numbered chapters 01–10
+   PICTURE: mockup slots (to be filled with real screens), stat cards, the dark process band
+   COLOUR and TYPE: home tokens only: ink #0A0A0A, grey #404040, line #E0E0E0, surface #F5F5F5, primary #FF7700 (+8% tint), green #04CA6E; Plus Jakarta Sans
+   LAYOUT: 1239px content, 100px side padding at desktop; two-column chapter intros stack under 900px */
+:root{color-scheme:light;--ink:#0a0a0a;--grey:#404040;--line:#e0e0e0;--soft:#f5f5f5;--ph:#d9d9d9;--photo:#e1e4e6;--orange:#ff7700;--tint:#fff4ea;--tint-line:#ffd3ad;--blue:#1861ff;--green:#04ca6e;--pad:clamp(24px,7vw,100px);--navh:56px;--navtop:16px;--navspace:calc(var(--navh) + var(--navtop) * 2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navspace) + 8px)}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1439px;margin:0 auto;padding-inline:var(--pad)}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:100px;font-weight:600;transition:transform .15s,background .15s}
+.js [data-rv]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js [data-rv].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js [data-rv]{opacity:1;transform:none}}
+html.smooth-on{scroll-behavior:auto}
+
+
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--orange);transform-origin:left;transform:scaleX(0);z-index:30}
+.nav{position:fixed;top:var(--navtop);left:0;right:0;z-index:20;pointer-events:none;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.nav.hide{transform:translateY(calc(-100% - var(--navtop) - 8px))}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.glass{pointer-events:auto;height:var(--navh);display:flex;align-items:center;border-radius:100px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(10,10,10,.08);transition:box-shadow .3s,background .3s}
+.nav.scrolled .glass{background:rgba(255,255,255,.82);box-shadow:0 10px 30px -12px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.06)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.nav.scrolled .glass{background:rgba(255,255,255,.97)}}
+@media (prefers-reduced-transparency:reduce){.glass,.nav.scrolled .glass{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.logo{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;padding:0 20px 0 9px;white-space:nowrap}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--orange);flex:none}
+.links{position:relative;gap:4px;padding:6px;font-weight:500}
+.links a{position:relative;z-index:1;display:flex;align-items:center;height:44px;padding:0 18px;border-radius:100px;transition:color .25s;white-space:nowrap}
+.links a.on{background:var(--orange);color:#fff;box-shadow:0 6px 16px -6px rgba(255,119,0,.6)}
+.links a:not(.on):hover{color:var(--orange)}
+.right{gap:10px;padding:0 6px 0 8px}
+.cv{background:var(--orange);color:#fff;font-size:14px;height:44px;padding:0 18px;white-space:nowrap}
+.cv:hover{background:#e86c00}
+.lang{display:flex;padding:3px;border-radius:100px;background:rgba(10,10,10,.05)}
+.lang button{border:0;background:none;font-size:13px;font-weight:600;color:var(--grey);min-width:40px;height:38px;border-radius:100px;transition:background .25s,color .25s}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px;border-radius:50%}
+.sheet{display:none}
+main{padding-top:var(--navspace)}
+@media (max-width:1199px){.logo span{display:none}.logo{padding:0 9px}.links a{padding:0 14px}}
+@media (max-width:899px){
+  :root{--navh:52px;--navtop:12px}
+  .links,.nav .right .cv{display:none}
+  .glass{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .logo{padding:0 7px}.logo i{width:36px;height:36px}.lang button{height:34px;min-width:38px}
+  .burger{display:grid;place-items:center}.right{padding:0 4px 0 7px;gap:4px}
+  .sheet{position:fixed;top:calc(var(--navspace) - 4px);left:12px;right:12px;pointer-events:auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:12px 20px 20px;flex-direction:column;box-shadow:0 24px 48px -16px rgba(0,0,0,.25)}
+  .sheet.open{display:flex}
+  .sheet a{padding:14px 4px;font-size:18px;font-weight:500;border-bottom:1px solid var(--soft)}
+  .sheet .cv{margin-top:16px;justify-content:center;height:50px;font-size:16px;border:0}
+}
+
+
+/* shared chapter pieces */
+.sec{padding-block:96px}
+.sec.soft{background:var(--soft)}
+.sh{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:48px}
+.sh b{font-weight:600}.sh b em{font-style:normal;color:var(--orange)}
+.sh span{color:var(--grey);text-align:right}
+.two{display:grid;grid-template-columns:471fr 704fr;gap:64px;margin-bottom:48px}
+h2{font-size:40px;line-height:1.25;font-weight:600;margin:0;letter-spacing:-.01em}
+.two p{margin:0 0 16px;font-size:18px;line-height:1.6;color:var(--grey)}.two p:last-child{margin:0}
+h3.sub{font-size:22px;font-weight:600;margin:48px 0 24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.box{background:var(--soft);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.box h4{font-size:20px;font-weight:600;margin:0;line-height:1.25}
+.box p{margin:0;color:var(--grey);line-height:1.6}
+.num{width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center;flex:none}
+.num.t{width:40px;height:40px;background:var(--tint);color:var(--orange)}
+.lab{font-size:14px;font-weight:600;color:var(--orange)}
+.mut{font-size:14px;font-weight:600;color:var(--grey)}
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:1px solid var(--line);border-radius:100px;background:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.chip.hot{background:var(--tint);border-color:var(--tint-line);color:var(--orange)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.ph{position:relative;border-radius:16px;background:var(--soft);display:grid;place-items:center;color:var(--grey);font-size:14px;font-weight:500;overflow:hidden}
+.ph.photo{background:var(--photo)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:220% 100%;animation:shimmer 2.8s ease-in-out infinite}
+@keyframes shimmer{from{background-position:130% 0}to{background-position:-30% 0}}
+.ph span{position:relative;z-index:1}
+@media (max-width:899px){.two{grid-template-columns:1fr;gap:16px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){
+  .sec{padding-block:56px}.sh{flex-direction:column;gap:4px;margin-bottom:28px}.sh span{text-align:left}
+  h2{font-size:28px}.two p{font-size:16px}.two{margin-bottom:32px}
+  .g3,.g4{grid-template-columns:1fr;gap:16px}.box{padding:22px}h3.sub{font-size:20px;margin:36px 0 18px}
+}
+
+
+.hero{padding-block:56px 72px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--grey);min-height:44px;transition:color .2s,gap .2s}
+.back:hover{color:var(--orange);gap:12px}
+.hero .chips{margin:8px 0 32px}
+.hero h1{font-size:56px;line-height:1.15;font-weight:700;margin:0 0 32px;max-width:18ch;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.lead{font-size:18px;line-height:1.6;color:var(--grey);max-width:743px;margin:0 0 32px}
+.hv{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hv figure{margin:0;border-radius:16px;overflow:hidden;background:var(--photo);aspect-ratio:4/3}
+.hv img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hv figure:hover img{transform:scale(1.025)}
+.metas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.metas small{display:block;font-size:14px;color:var(--grey);margin-bottom:6px}
+.metas b{font-weight:600}
+.chip.status{gap:8px}.chip.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+@media (max-width:899px){.metas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.hero{padding-block:32px 48px}.hero h1{font-size:34px}.lead{font-size:16px}.hv{grid-template-columns:1fr}}
+
+
+.stat{background:var(--soft);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.stat::before{content:"";width:32px;height:4px;border-radius:2px;background:var(--orange);transform-origin:left;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.7,.2,1) .3s}
+.stat.in::before{transform:none}
+.stat b{font-size:48px;line-height:1.2;font-weight:700}
+.stat span{color:var(--grey)}
+@media (max-width:767px){.stat b{font-size:40px}}
+
+
+.problem{display:flex;background:var(--tint);border-radius:16px;overflow:hidden}
+.problem::before{content:"";width:6px;background:var(--orange);flex:none}
+.problem div{padding:32px;display:flex;flex-direction:column;gap:12px}
+.problem q{font-size:26px;line-height:1.4;font-weight:500;quotes:"“" "”"}
+.cs{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:border-color .25s,transform .25s}
+.cs:hover{border-color:var(--orange);transform:translateY(-3px)}
+.cs>div{padding:24px 24px 22px;display:flex;flex-direction:column;gap:8px}
+.cs>div+div{background:var(--tint);border-top:1px solid var(--tint-line)}
+.cs p{margin:0;font-size:18px;font-weight:500;line-height:1.45}
+@media (max-width:767px){.problem div{padding:22px}.problem q{font-size:20px}.cs p{font-size:17px}}
+
+
+.two .chips{margin-top:16px}
+.dark{background:var(--ink);color:#fff}
+.dark .sh{border-color:#404040}.dark .sh span,.dark .two p{color:#e0e0e0}
+.dark .chip{background:#1a1a1a;border-color:#404040;color:#e0e0e0}
+.step{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-4px);border-color:var(--orange)}
+.step .top{display:flex;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid #404040}
+.step h4{margin:0;font-size:20px;font-weight:600}
+.step ul{margin:0;padding:0 0 0 18px;color:#e0e0e0;display:grid;gap:8px}
+.step li::marker{color:var(--orange)}
+
+
+.persona{display:grid;grid-template-columns:446fr 745fr;gap:48px;align-items:start}
+.pid{background:#fff;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:24px}
+.pid .av{width:120px;height:120px;border-radius:50%;background:var(--tint);border:1px solid var(--tint-line);color:var(--orange);display:grid;place-items:center;font-size:40px;font-weight:700}
+.pid h3{margin:0;font-size:28px;font-weight:600;line-height:1.25}
+.pid dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:15px}
+.pid dt{color:var(--grey)}.pid dd{margin:0;font-weight:600}
+.pid .others{padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--grey)}
+.persona .pc{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.persona blockquote{margin:0;font-size:24px;font-weight:500;font-style:italic;line-height:1.45}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%}
+.pcard{background:#fff;border-radius:16px;padding:20px}
+.pcard b{display:block;margin-bottom:10px}
+.pcard ul{margin:0;padding-left:18px;font-size:14px;color:var(--grey);display:grid;gap:8px}
+.pcard li::marker{color:var(--orange)}
+@media (max-width:899px){.persona{grid-template-columns:1fr}}
+@media (max-width:767px){.pcards{grid-template-columns:1fr}.persona blockquote{font-size:19px}.pid{padding:22px}.pid .av{width:88px;height:88px;font-size:30px}}
+
+
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feat .box{padding:22px;gap:10px}.feat .box h4{font-size:18px}.feat .box p{font-size:14px}
+.feat .box.more{background:var(--tint);border:1px dashed var(--tint-line);justify-content:center}
+.flows{counter-reset:f;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.flows li{counter-increment:f;display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-weight:500;transition:border-color .2s}
+.flows li:hover{border-color:var(--orange)}
+.flows li::before{content:counter(f,decimal-leading-zero);font-size:13px;font-weight:600;color:var(--orange);width:28px;flex:none}
+.wire{margin:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.wire img{width:100%;height:auto;display:block}
+@media (max-width:899px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.flows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.flows{grid-template-columns:1fr}}
+@media (max-width:480px){.feat{grid-template-columns:1fr}}
+
+
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:64px}
+.sys .box{gap:16px}
+.aa{font-size:140px;line-height:1;font-weight:700;margin:4px 0}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sw div{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.sw i{height:120px;border-radius:12px;margin-bottom:6px;transition:transform .3s}
+.sw div:hover i{transform:translateY(-4px)}
+.sw small{font-size:12px;font-weight:400;color:var(--grey)}
+.show{display:grid;grid-template-columns:560fr 615fr;gap:64px;align-items:center;margin-bottom:64px}
+.show.rev{grid-template-columns:615fr 560fr}
+.stage{background:var(--soft);border-radius:24px;padding:48px 32px;display:flex;justify-content:center;align-items:center;gap:20px;overflow:hidden}
+.scr{width:min(260px,44%);height:auto;border-radius:28px;border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(0,0,0,.35);background:#fff;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.stage .scr:only-child{width:min(280px,70%)}
+.stage .scr+.scr{transform:translateY(28px)}
+.show:hover .scr{transform:translateY(-6px)}.show:hover .scr+.scr{transform:translateY(22px)}
+.ann{display:flex;flex-direction:column;gap:16px}
+.ann h3{font-size:32px;font-weight:600;margin:0;line-height:1.25}
+.ann p{margin:0;font-size:18px;line-height:1.6;color:var(--grey)}
+.ann ul{margin:0;padding-left:20px;display:grid;gap:12px;font-weight:500}
+.ann li::marker{color:var(--orange)}
+.all{margin:0;border-radius:24px;overflow:hidden;background:var(--photo)}
+.all img{width:100%;height:auto;display:block}
+@media (max-width:899px){.sys,.show,.show.rev{grid-template-columns:1fr;gap:28px}.show.rev .ann{order:2}}
+@media (max-width:767px){.aa{font-size:96px}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.sw i{height:80px}.ann h3{font-size:24px}.ann p{font-size:16px}.stage{padding:28px 16px;gap:12px}.scr{border-radius:20px}.show{margin-bottom:48px}}
+
+
+.big b{display:block;font-size:64px;line-height:1.25;font-weight:700}
+.big span{color:var(--grey)}
+.tested{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.tested .box{justify-content:center}
+.bar{height:12px;border-radius:99px;background:#fff;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:100%;background:var(--green);border-radius:99px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .3s}
+.in .bar i{transform:none}
+.dots{display:flex;gap:10px;margin-top:6px}
+.dots span{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--green);display:grid;place-items:center;color:var(--green);font-weight:700}
+@media (max-width:767px){.big b{font-size:48px}.tested{grid-template-columns:1fr}.dots span{width:38px;height:38px}}
+
+
+.next{padding-block:24px 96px}
+.next .mut{display:block;margin-bottom:24px}
+.ncard{display:grid;grid-template-columns:555fr 556fr;gap:48px;align-items:center;background:var(--soft);border-radius:24px;padding:40px;transition:transform .3s,box-shadow .3s}
+.ncard:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(0,0,0,.4)}
+.ncard .c{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.ncard h3{font-size:40px;font-weight:600;margin:0;line-height:1.25}
+.ncard p{margin:0;font-size:18px;color:var(--grey)}
+.nbtn{background:var(--orange);color:#fff;height:48px;padding:0 24px;font-size:16px}
+.ncard:hover .nbtn{background:#e86c00}
+.ncard .ph{min-height:320px;width:100%}
+@media (max-width:899px){.ncard{grid-template-columns:1fr}.ncard .ph{order:-1;min-height:220px}}
+@media (max-width:767px){.next{padding-block:8px 56px}.ncard{padding:20px;gap:20px}.ncard h3{font-size:26px}.ncard p{font-size:16px}}
+
+
+.cta-dark{background:#404040;color:#fff;padding-block:80px;overflow:clip}
+.cta-dark .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.cd{display:flex;flex-direction:column;gap:32px;align-items:flex-start}
+.cd h2{font-size:40px;line-height:1.5;font-weight:400;color:#e0e0e0}
+.cd h2 b{font-weight:500;color:#fff}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%}
+.contact a{display:flex;gap:12px;align-items:flex-start}
+.contact i{width:56px;height:56px;border-radius:50%;background:#d9d9d9;flex:none}
+.contact b{display:block;font-size:18px;font-weight:500;margin-bottom:8px}
+.contact span{color:#e0e0e0;overflow-wrap:anywhere}
+.go{background:#fff;color:var(--ink);padding:14px 16px;height:60px;gap:16px}
+.go span{width:32px;height:32px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .2s}
+.go:hover span{transform:translateX(3px)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pics i{background:#d9d9d9;border-radius:16px;min-height:392px}
+@media (max-width:899px){.cta-dark .wrap{grid-template-columns:1fr}.pics{display:none}}
+@media (max-width:767px){.cta-dark{padding-block:48px}.cd h2{font-size:24px}.contact{grid-template-columns:1fr}.contact i{width:40px;height:40px}}
+
+
+/* ---- extra motion for this page ---- */
+.sh{position:relative;border-bottom-color:transparent}
+.sh::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .15s}
+.dark .sh::after{background:#404040}
+.sh.in::after{transform:none}
+.js .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.js .hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:wordUp .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--k) * 55ms + 150ms)}
+@keyframes wordUp{to{transform:none}}
+.js .hero h1[data-rv]{opacity:1;transform:none}
+.hv figure{clip-path:inset(0 0 100% 0 round 16px);animation:wipe 1.1s cubic-bezier(.65,0,.25,1) forwards}
+.hv figure+figure{animation-delay:.18s}
+@keyframes wipe{to{clip-path:inset(0 0 0 0 round 16px)}}
+.hv img{will-change:transform;transform:scale(1.12);animation:settle 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.hv figure+figure img{animation-delay:.18s}
+@keyframes settle{to{transform:scale(1)}}
+.hv figure:hover img{transform:scale(1.035)}
+.chip.status::before{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,119,0,.5)}50%{box-shadow:0 0 0 6px rgba(255,119,0,0)}}
+.stat,.box,.pcard,.cs{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,opacity .7s cubic-bezier(.2,.7,.2,1)}
+.stat:hover,.g3>.box:hover,.feat>.box:hover,.pcard:hover{transform:translateY(-4px);box-shadow:0 18px 36px -24px rgba(0,0,0,.3)}
+.js .num.t{transform:scale(0);transition:transform .6s cubic-bezier(.34,1.56,.64,1) calc(var(--d,0ms) + 250ms)}
+.in .num.t{transform:none}
+.problem::before{transform-origin:top;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .2s}
+.problem.in::before{transform:none}
+.cs>div+div{position:relative;overflow:hidden}
+.cs>div+div::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-100%);transition:transform .9s}
+.cs:hover>div+div::before{transform:translateX(100%)}
+.pid .av{position:relative}
+.pid .av::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px dashed var(--tint-line);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.js .flows li{opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1),border-color .2s;transition-delay:calc(var(--k) * 60ms)}
+.flows.in li{opacity:1;transform:none}
+.wire{clip-path:inset(0 100% 0 0 round 16px);transition:clip-path 1.3s cubic-bezier(.65,0,.25,1),opacity .7s,transform .7s}
+.wire.in{clip-path:inset(0 0 0 0 round 16px)}
+.js .sw i{transform:scale(.4) translateY(20px);opacity:0;transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .4s;transition-delay:calc(var(--k) * 80ms + 200ms)}
+.in .sw i{transform:none;opacity:1}
+.in .sw div:hover i{transform:translateY(-6px)}
+.aa{background:linear-gradient(90deg,var(--ink) 40%,#6366f1 50%,var(--ink) 60%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+.stage{position:relative}
+.stage::before{content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:#6366f1;filter:blur(80px);opacity:.16;animation:glow2 9s ease-in-out infinite}
+@keyframes glow2{50%{transform:translate(30px,-20px) scale(1.15);opacity:.24}}
+.stage .scr{position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.stage .scr{animation:float 6s ease-in-out infinite}
+.stage .scr+.scr{animation:float2 6s ease-in-out -3s infinite}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes float2{0%,100%{translate:0 28px}50%{translate:0 16px}}
+.stage .scr+.scr{transform:none}
+.show:hover .scr,.show:hover .scr+.scr{transform:scale(1.02)}
+.all{overflow:hidden}.all img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.all:hover img{transform:scale(1.03)}
+.js .dots span{transform:scale(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s;transition-delay:calc(var(--k) * 140ms + 300ms)}
+.in .dots span{transform:none;background:var(--green);color:#fff}
+.ncard .ph{transition:transform .6s}
+@media (prefers-reduced-motion:reduce){.hv figure{clip-path:none}.hv img{transform:none}.wire{clip-path:none}.js .hero h1 .w>span{transform:none}.js .flows li,.js .sw i,.js .dots span,.js .num.t{opacity:1;transform:none}}
+
+
+.foot{background:var(--ink);color:#fff;padding-block:40px;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot small{color:#e0e0e0;font-size:14px}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap;font-weight:500}
+.foot nav a{transition:color .2s}.foot nav a:hover{color:var(--orange)}
+.foot .up{color:var(--orange)}
+
+
+.wide{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.wide img{display:block;width:100%;height:auto}
+.showw{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;margin-bottom:72px}
+.showw .ann{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.showw.rev .wide{order:2}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px}
+.kv>div{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kv b{display:block;font-size:15px;margin-bottom:4px}
+.kv span{font-size:14px;color:var(--grey)}
+@media (max-width:899px){.showw{grid-template-columns:1fr;gap:24px;margin-bottom:48px}.showw.rev .wide{order:0}.gal{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");setTimeout(()=>document.querySelectorAll("[data-rv]").forEach(e=>e.classList.add("in")),4000)</script>
+<div id="navSentinel" style="position:absolute;top:0;left:0;height:24px;width:1px;pointer-events:none" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<style>
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--orange);transform-origin:left;transform:scaleX(0);z-index:30}
+.nav{position:fixed;top:var(--navtop);left:0;right:0;z-index:20;pointer-events:none;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.nav.hide{transform:translateY(calc(-100% - var(--navtop) - 8px))}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.glass{pointer-events:auto;height:var(--navh);display:flex;align-items:center;border-radius:100px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(10,10,10,.08);transition:box-shadow .3s,background .3s}
+.nav.scrolled .glass{background:rgba(255,255,255,.82);box-shadow:0 10px 30px -12px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.06)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.nav.scrolled .glass{background:rgba(255,255,255,.97)}}
+@media (prefers-reduced-transparency:reduce){.glass,.nav.scrolled .glass{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.logo{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;padding:0 20px 0 9px;white-space:nowrap}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--orange);flex:none}
+.links{position:relative;gap:4px;padding:6px;font-weight:500}
+.links a{position:relative;z-index:1;display:flex;align-items:center;height:44px;padding:0 18px;border-radius:100px;transition:color .25s;white-space:nowrap}
+.links a.on{background:var(--orange);color:#fff;box-shadow:0 6px 16px -6px rgba(255,119,0,.6)}
+.links a:not(.on):hover{color:var(--orange)}
+.right{gap:10px;padding:0 6px 0 8px}
+.cv{background:var(--orange);color:#fff;font-size:14px;height:44px;padding:0 18px;white-space:nowrap}
+.cv:hover{background:#e86c00}
+.lang{display:flex;padding:3px;border-radius:100px;background:rgba(10,10,10,.05)}
+.lang button{border:0;background:none;font-size:13px;font-weight:600;color:var(--grey);min-width:40px;height:38px;border-radius:100px;transition:background .25s,color .25s}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px;border-radius:50%}
+.sheet{display:none}
+main{padding-top:var(--navspace)}
+@media (max-width:1199px){.logo span{display:none}.logo{padding:0 9px}.links a{padding:0 14px}}
+@media (max-width:899px){
+  :root{--navh:52px;--navtop:12px}
+  .links,.nav .right .cv{display:none}
+  .glass{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .logo{padding:0 7px}.logo i{width:36px;height:36px}.lang button{height:34px;min-width:38px}
+  .burger{display:grid;place-items:center}.right{padding:0 4px 0 7px;gap:4px}
+  .sheet{position:fixed;top:calc(var(--navspace) - 4px);left:12px;right:12px;pointer-events:auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:12px 20px 20px;flex-direction:column;box-shadow:0 24px 48px -16px rgba(0,0,0,.25)}
+  .sheet.open{display:flex}
+  .sheet a{padding:14px 4px;font-size:18px;font-weight:500;border-bottom:1px solid var(--soft)}
+  .sheet .cv{margin-top:16px;justify-content:center;height:50px;font-size:16px;border:0}
+}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo glass" href="index.html"><i aria-hidden="true"></i><span>Erlangga Mandala</span></a>
+    <nav class="links glass" aria-label="Main">
+      <a href="index.html#karya" class="on" aria-current="page" data-id="Studi Kasus">Case Studies</a><a href="index.html#layanan" data-id="Layanan">Services</a><a href="index.html#tentang" data-id="Tentang">About</a><a href="#kontak" data-id="Kontak">Contact</a>
+    </nav>
+    <div class="right glass"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button></div>
+    <a class="pill cv" href="#kontak">Download CV</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  </div>
+  <nav class="sheet" id="sheet" aria-label="Mobile menu">
+    <a href="index.html#karya" data-id="Studi Kasus">Case Studies</a><a href="index.html#layanan" data-id="Layanan">Services</a><a href="index.html#tentang" data-id="Tentang">About</a><a href="#kontak" data-id="Kontak">Contact</a>
+    <a class="pill cv" href="#kontak">Download CV</a>
+  </nav>
+</header>
+<nav class="sheet" id="sheet" aria-label="Mobile menu">
+    <a href="index.html#karya" data-id="Studi Kasus">Case Studies</a><a href="index.html#layanan" data-id="Layanan">Services</a><a href="index.html#tentang" data-id="Tentang">About</a><a href="#kontak" data-id="Kontak">Contact</a>
+    <a class="pill cv" href="#kontak">Download CV</a>
+  </nav>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <a class="back" href="index.html#karya" data-rv><span aria-hidden="true">←</span> <span data-id="Kembali ke Karya">Back to Work</span></a>
+    <div class="chips" data-rv><span class="chip">Dashboard</span><span class="chip" data-id="Edukasi">Education</span><span class="chip status" data-id="Proyek klien · belum rilis">Client project · not yet released</span></div>
+    <h1 id="h1" data-rv data-id="Hai Mentor Dashboard: mengelola seluruh platform les dari &lt;em&gt;satu layar&lt;/em&gt;">Hai Mentor Dashboard: running a whole tutoring platform from <em>one screen</em></h1>
+    <p class="lead" data-rv data-id="Dashboard admin di balik aplikasi Hai Mentor. Pemilik platform bisa melihat kondisi bisnisnya, dan timnya punya tempat untuk menyetujui tutor baru, memantau sesi yang sedang berjalan, mencairkan penghasilan tutor, dan membayar tim internal.">The admin console behind the Hai Mentor app. It shows the owner how the business is doing, and gives the team one place to approve new tutors, watch sessions as they run, release tutor earnings and pay the internal team.</p>
+    <div class="hv">
+      <figure><img src="img/hmd/hero.webp" width="1037" height="919" alt="Hai Mentor admin dashboard: student and tutor counts, satisfaction chart and tutor table" data-alt-id="Dashboard admin Hai Mentor: jumlah siswa dan tutor, grafik kepuasan, dan tabel tutor"></figure>
+      <figure><img src="img/hmd/sessions.webp" width="1037" height="930" alt="Mentoring sessions screen with live sessions and a session table" data-alt-id="Layar sesi mentoring dengan sesi yang sedang berjalan dan tabel sesi"></figure>
+    </div>
+    <div class="info" data-rv>
+      <div><small data-id="Klien">Client</small><b>Fauzan Azima</b></div>
+      <div><small data-id="Peran">Role</small><b>UI/UX Designer</b></div>
+      <div><small data-id="Durasi">Duration</small><b data-id="± 2 bulan">About 2 months</b></div>
+      <div><small data-id="Platform">Platform</small><b data-id="Web app · 1440px">Web app · 1440px</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ringkasan" aria-labelledby="s1">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>01</em> &nbsp;·&nbsp; <span data-id="Ringkasan">Summary</span></b><span data-id="Overview · Hasil">Overview · Outcome</span></div>
+    <div class="two"><h2 id="s1" data-rv data-id="Proyek dalam satu pandangan">The project at a glance</h2><div data-rv><p data-id="Versi pertama dashboard ini hanya menampilkan pendapatan dan katalog video. Aku membandingkannya dengan data yang benar-benar dihasilkan aplikasi mobile, menemukan empat titik buta, lalu menyusun ulang konsolnya menjadi sepuluh area dan tiga puluh tujuh layar.">The first version of this dashboard showed revenue and the video catalogue. I checked it against the data the mobile app actually produces, found four blind spots, and rebuilt the console into ten areas and thirty-seven screens.</p></div></div>
+    <div class="g4">
+      <div class="stat" data-rv><b data-count="37">37</b><span data-id="Layar high fidelity">High-fidelity screens</span></div>
+      <div class="stat" data-rv><b data-count="10">10</b><span data-id="Area dalam konsol">Areas in the console</span></div>
+      <div class="stat" data-rv><b data-count="4">4</b><span data-id="Alur baru yang ditambahkan">New flows added</span></div>
+      <div class="stat" data-rv><b>1</b><span data-id="Design system, dipakai bareng aplikasinya">Design system, shared with the app</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="latar" aria-labelledby="s2">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>02</em> &nbsp;·&nbsp; <span data-id="Latar belakang">Background</span></b><span data-id="Konteks · Masalah · Solusi">Context · Problem · Solution</span></div>
+    <div class="two"><h2 id="s2" data-rv data-id="Konteks &amp; masalah">Context &amp; problem</h2><div data-rv>
+      <p data-id="Aplikasi Hai Mentor dirancang lebih dulu. Setiap pemesanan, sesi mentoring, rekaman, dan pembayaran di dalamnya menghasilkan data, tapi pemilik platform tidak punya tempat untuk melihatnya.">The Hai Mentor app was designed first. Every booking, mentoring session, recording and payment inside it creates data, but the platform owner had nowhere to look at it.</p>
+      <p data-id="Dashboard versi awal sudah menampilkan pendapatan dan daftar video. Yang hilang justru inti produknya: mentoring satu lawan satu yang berjalan setiap hari.">The first dashboard already showed revenue and a list of videos. What was missing was the heart of the product: the one-on-one mentoring that runs every day.</p></div></div>
+    <div class="problem" data-rv><div><span class="lab">Problem statement</span><q data-id="Pemilik bisa melihat berapa uang yang masuk, tapi tidak bisa melihat apa yang sebenarnya terjadi di platformnya: siapa yang mengajar, sesi mana yang berjalan, dan siapa yang masih menunggu dibayar.">The owner could see how much money came in, but not what the platform was actually doing: who was teaching, which sessions ran, and who was still waiting to be paid.</q></div></div>
+    <h3 class="sub" data-rv data-id="Tantangan → solusi">Challenges → solutions</h3>
+    <div class="g3">
+      <div class="cs" data-rv><div><span class="mut" data-id="Tantangan">Challenge</span><p data-id="Sesi mentoring yang sedang berjalan tidak terlihat sama sekali.">Live mentoring sessions were invisible.</p></div><div><span class="lab" data-id="Solusi">Solution</span><p data-id="Satu area sesi: berlangsung, terjadwal, selesai, lengkap dengan rekamannya.">One sessions area: live, scheduled, completed, with the recordings.</p></div></div>
+      <div class="cs" data-rv><div><span class="mut" data-id="Tantangan">Challenge</span><p data-id="Tutor mengumpulkan penghasilan tapi tidak ada cara mencairkannya.">Tutors built up earnings with no way to collect them.</p></div><div><span class="lab" data-id="Solusi">Solution</span><p data-id="Antrian pencairan: setiap permintaan disetujui atau ditolak dengan alasan.">A payout queue: every request approved or rejected with a reason.</p></div></div>
+      <div class="cs" data-rv><div><span class="mut" data-id="Tantangan">Challenge</span><p data-id="Tutor baru bisa mendaftar, tapi tidak ada yang bisa menyetujuinya.">New tutors could apply, but nobody could approve them.</p></div><div><span class="lab" data-id="Solusi">Solution</span><p data-id="Antrian pendaftaran dengan dokumen, CV, dan video demo di satu kartu.">An application queue with documents, CV and demo video on one card.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="proses" aria-labelledby="s3">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>03</em> &nbsp;·&nbsp; <span data-id="Peran &amp; proses">Role &amp; process</span></b><span data-id="± 2 bulan">About 2 months</span></div>
+    <div class="two"><h2 id="s3" data-rv data-id="Peranku di proyek ini">My role on the project</h2><div data-rv>
+      <p data-id="Sebagai UI/UX Designer, aku memegang seluruh desain konsol ini: audit cakupan data, menyusun arsitektur menunya, mendesain setiap layar, sampai merapikan state untuk aksi yang berisiko.">As the UI/UX Designer I owned the whole console: auditing what data it covered, shaping the menu architecture, designing every screen and finishing the states for risky actions.</p></div></div>
+    <div class="g4">
+      <div class="step" data-rv><div class="top"><span class="num">1</span><h4>Audit</h4></div><ul><li data-id="Daftar data yang dihasilkan aplikasi">List the data the app produces</li><li data-id="Bandingkan dengan isi dashboard">Compare it with the dashboard</li><li data-id="Catat celahnya">Write down the gaps</li></ul></div>
+      <div class="step" data-rv><div class="top"><span class="num">2</span><h4>Define</h4></div><ul><li data-id="10 area konsol">10 console areas</li><li data-id="4 alur baru">4 new flows</li><li data-id="Arsitektur navigasi">Navigation architecture</li></ul></div>
+      <div class="step" data-rv><div class="top"><span class="num">3</span><h4 data-id="Desain">Design</h4></div><ul><li data-id="Pakai ulang design system aplikasinya">Reuse the app's design system</li><li data-id="Grid 1440 dengan sidebar tetap">1440 grid with a fixed sidebar</li><li data-id="Pola tabel, kartu, dan panel">Table, card and panel patterns</li></ul></div>
+      <div class="step" data-rv><div class="top"><span class="num">4</span><h4>States</h4></div><ul><li data-id="Konfirmasi sebelum aksi berisiko">Confirm before risky actions</li><li data-id="Keadaan berhasil dan gagal">Success and failure states</li><li data-id="Menu aksi per baris">Row action menus</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="audit" aria-labelledby="s4">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>04</em> &nbsp;·&nbsp; <span data-id="Audit">Audit</span></b><span data-id="Cakupan data · Celah">Data coverage · Gaps</span></div>
+    <div class="two"><h2 id="s4" data-rv data-id="Pertanyaan yang belum bisa dijawab">Questions the dashboard could not answer</h2><div data-rv><p data-id="Aku menulis ulang semua pertanyaan yang biasanya diajukan pemilik platform, lalu mengeceknya satu per satu di dashboard lama. Dari tujuh fitur di aplikasi, hanya katalog video yang punya tempat di sana.">I wrote down the questions a platform owner normally asks, then checked them one by one against the old dashboard. Of the seven features in the app, only the video catalogue had a place in it.</p></div></div>
+    <div class="g3">
+      <div class="box" data-rv><span class="num t">1</span><h4 data-id="Berapa sesi yang berjalan hari ini?">How many sessions ran today?</h4><p data-id="Mentoring satu lawan satu adalah inti produk, tapi tidak muncul sama sekali.">One-on-one mentoring is the core of the product, yet it appeared nowhere.</p></div>
+      <div class="box" data-rv><span class="num t">2</span><h4 data-id="Apakah siswa menerima rekamannya?">Did the student get the recording?</h4><p data-id="Rekaman dijanjikan di aplikasi, tapi tidak bisa dicek dari sisi admin.">Recordings are promised in the app, but admins had no way to check them.</p></div>
+      <div class="box" data-rv><span class="num t">3</span><h4 data-id="Tutor mana yang menunggu dibayar?">Which tutors are waiting to be paid?</h4><p data-id="Penghasilan tutor terlihat angkanya, tapi tidak ada alur pencairan.">Tutor earnings were shown as a number, with no way to pay them out.</p></div>
+      <div class="box" data-rv><span class="num t">4</span><h4 data-id="Siapa yang mendaftar jadi tutor minggu ini?">Who applied to teach this week?</h4><p data-id="Tidak ada antrian pendaftaran, jadi kualitas tutor sulit dijaga sejak awal.">There was no application queue, so tutor quality was hard to control from the start.</p></div>
+      <div class="box" data-rv><span class="num t">5</span><h4 data-id="Mentor mana yang ratingnya turun?">Which mentor is slipping?</h4><p data-id="Hanya ada skor kepuasan platform, tidak ada ulasan per mentor.">Only a platform-level satisfaction score existed, with no reviews per mentor.</p></div>
+      <div class="box" data-rv><span class="num t">6</span><h4 data-id="Siapa di tim yang belum dibayar?">Who on the team hasn't been paid?</h4><p data-id="Menu pembayaran staf ada namanya, tapi halamannya masih kosong.">A staff payment menu existed by name, but its page was still empty.</p></div>
+    </div>
+    <div class="kv" data-rv>
+      <div><b data-id="4 titik buta">4 blind spots</b><span data-id="Sesi mentoring, pencairan tutor, approval mentor, ulasan mentor">Sessions, tutor payouts, mentor approval, mentor reviews</span></div>
+      <div><b data-id="1 menu salah isi">1 mislabelled menu</b><span data-id="Menu “Payment Staff” justru menampilkan katalog video">The “Payment Staff” menu actually showed the video catalogue</span></div>
+      <div><b data-id="2 alur keuangan tercampur">2 money flows mixed up</b><span data-id="Bayar tim internal dan tarik profit platform ada di satu tempat">Paying the team and withdrawing platform profit shared one place</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="definisi" aria-labelledby="s5">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>05</em> &nbsp;·&nbsp; <span data-id="Definisi">Define</span></b><span data-id="Area · Alur">Areas · Flows</span></div>
+    <div class="two"><h2 id="s5" data-rv data-id="Sepuluh area, dikelompokkan jadi tiga">Ten areas, grouped into three</h2><div data-rv><p data-id="Menu dikelompokkan sesuai cara pemilik bekerja: satu ringkasan di atas, pekerjaan harian di tengah, dan urusan uang di bawah. Empat area bertanda bintang adalah alur baru yang sebelumnya tidak ada.">The menu follows how the owner works: one summary at the top, daily work in the middle, money at the bottom. The four starred areas are the new flows that did not exist before.</p></div></div>
+    <div class="feat">
+      <div class="box" data-rv><span class="lab">01</span><h4>Dashboard</h4><p data-id="Ringkasan siswa, tutor, sesi aktif, dan kepuasan.">Students, tutors, active sessions and satisfaction at a glance.</p></div>
+      <div class="box" data-rv><span class="lab">02 ★</span><h4>Mentoring Sessions</h4><p data-id="Sesi berlangsung, terjadwal, selesai, dan rekamannya.">Live, scheduled and completed sessions, with recordings.</p></div>
+      <div class="box" data-rv><span class="lab">03</span><h4>Video Learning</h4><p data-id="Katalog video, harga, dan status moderasinya.">The video catalogue, pricing and moderation status.</p></div>
+      <div class="box" data-rv><span class="lab">04 ★</span><h4>Mentor Approval</h4><p data-id="Antrian pendaftar tutor beserta dokumennya.">The queue of tutor applicants and their documents.</p></div>
+      <div class="box" data-rv><span class="lab">05 ★</span><h4>Mentor Reviews</h4><p data-id="Rating dan ulasan siswa per mentor.">Student ratings and reviews per mentor.</p></div>
+      <div class="box" data-rv><span class="lab">06 ★</span><h4>Tutor Payouts</h4><p data-id="Permintaan pencairan dana dari tutor.">Withdrawal requests coming from tutors.</p></div>
+      <div class="box" data-rv><span class="lab">07</span><h4>Staff Payroll</h4><p data-id="Pembayaran tim internal setiap bulan.">The monthly payment run for the internal team.</p></div>
+      <div class="box more" data-rv><h4 data-id="3 area lainnya">3 more areas</h4><p data-id="Financial &amp; Analytics, Platform Withdrawal, dan Login.">Financial &amp; Analytics, Platform Withdrawal and Login.</p></div>
+    </div>
+    <h3 class="sub" data-rv data-id="Alur utama">Main flows</h3>
+    <ol class="flows" data-rv>
+      <li data-id="Masuk ke konsol">Sign in</li><li data-id="Pantau sesi berjalan">Monitor a live session</li><li data-id="Buka rekaman sesi">Open a session recording</li>
+      <li data-id="Setujui atau tolak pendaftar">Approve or reject an applicant</li><li data-id="Tindak lanjuti ulasan buruk">Follow up a low review</li><li data-id="Cairkan dana tutor">Release a tutor payout</li>
+      <li data-id="Suspend atau blokir akun">Suspend or ban an account</li><li data-id="Turunkan video bermasalah">Take down a video</li><li data-id="Bayar tim internal">Pay the internal team</li><li data-id="Tarik profit platform">Withdraw platform profit</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="desain" aria-labelledby="s6">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>06</em> &nbsp;·&nbsp; <span data-id="Desain">Design</span></b><span>UI · Design System</span></div>
+    <div class="two"><h2 id="s6" data-rv data-id="Desain final">Final design</h2><div data-rv><p data-id="Konsol ini memakai design system yang sama dengan aplikasinya, jadi warna, tipografi, dan komponennya konsisten. Layoutnya tenang: sidebar tetap di kiri, satu baris statistik di atas, lalu tabel atau kartu sebagai isi utama.">The console reuses the app's design system, so colour, type and components stay consistent. The layout is quiet: a fixed sidebar on the left, one row of statistics on top, then tables or cards as the main content.</p></div></div>
+    <div class="sys">
+      <div class="box" data-rv><span class="mut" data-id="Tipografi">Typography</span><div class="aa">Aa</div><h4>Plus Jakarta Sans</h4><p>Regular · Medium · SemiBold · Bold</p></div>
+      <div class="box" data-rv><span class="mut" data-id="Warna">Colour</span>
+        <div class="sw">
+          <div><i style="background:#6366f1"></i>Primary<small>#6366F1</small></div>
+          <div><i style="background:#f59e0b"></i>Warning<small>#F59E0B</small></div>
+          <div><i style="background:#ef4444"></i>Danger<small>#EF4444</small></div>
+          <div><i style="background:#10b981"></i>Success<small>#10B981</small></div>
+          <div><i style="background:#0a0a0a"></i>Neutral<small>#0A0A0A</small></div>
+        </div></div>
+    </div>
+    <div class="showw">
+      <figure class="wide" data-rv><img src="img/hmd/sessions.webp" width="1037" height="930" loading="lazy" alt="Mentoring sessions screen with live session cards and a session table" data-alt-id="Layar sesi mentoring dengan kartu sesi berlangsung dan tabel sesi"></figure>
+      <div class="ann" data-rv><span class="lab" data-id="Area 01">Area 01</span><h3 data-id="Sesi yang sedang berjalan">Sessions as they happen</h3><p data-id="Tiga kartu di atas menunjukkan sesi yang sedang berlangsung beserta waktu berjalannya, sementara tabel di bawah menyimpan seluruh riwayat sesi dan rekamannya.">Three cards at the top show the sessions running right now with their elapsed time, while the table below keeps the full history and every recording.</p><ul><li data-id="Filter status: berlangsung, terjadwal, selesai, dibatalkan">Status filters: live, scheduled, completed, cancelled</li><li data-id="Rekaman bisa diputar langsung dari barisnya">Recordings play straight from the row</li></ul></div>
+    </div>
+    <div class="showw rev">
+      <figure class="wide" data-rv><img src="img/hmd/approval.webp" width="1037" height="812" loading="lazy" alt="Mentor approval queue with applicant cards and documents" data-alt-id="Antrian approval mentor dengan kartu pendaftar dan dokumennya"></figure>
+      <div class="ann" data-rv><span class="lab" data-id="Area 02">Area 02</span><h3 data-id="Menyaring tutor sejak awal">Screening tutors at the door</h3><p data-id="Setiap pendaftar tampil sebagai satu kartu: pengalaman, asal kampus, tanggal pengajuan, dan dokumennya. Keputusan diambil tanpa pindah halaman.">Every applicant is one card: experience, university, submission date and documents. The decision is made without leaving the page.</p><ul><li data-id="CV, sertifikat, dan video demo terlihat jelas">CV, certificate and demo video are visible at a glance</li><li data-id="Penolakan selalu meminta alasan untuk dikirim ke pendaftar">Rejecting always asks for a reason to send back</li></ul></div>
+    </div>
+    <div class="showw">
+      <figure class="wide" data-rv><img src="img/hmd/payouts.webp" width="1037" height="743" loading="lazy" alt="Tutor payouts screen with withdrawal requests and approve or reject actions" data-alt-id="Layar pencairan tutor dengan daftar permintaan dan aksi setujui atau tolak"></figure>
+      <div class="ann" data-rv><span class="lab" data-id="Area 03">Area 03</span><h3 data-id="Uang yang keluar ke tutor">Money going out to tutors</h3><p data-id="Permintaan pencairan diproses satu per satu atau dicentang sekaligus. Rekening tujuan dan saldo tutor ditampilkan di baris yang sama agar admin tidak perlu menebak.">Withdrawal requests are handled one by one or ticked in bulk. The destination account and the tutor's balance sit in the same row, so nothing has to be guessed.</p><ul><li data-id="Aturan pencairan ditulis di atas tabel">The payout rules sit above the table</li><li data-id="Setujui dan tolak punya warna yang berbeda jelas">Approve and reject are clearly different colours</li></ul></div>
+    </div>
+    <div class="showw rev">
+      <figure class="wide" data-rv><img src="img/hmd/reviews.webp" width="1037" height="939" loading="lazy" alt="Mentor reviews screen with rating distribution and reviews needing attention" data-alt-id="Layar ulasan mentor dengan distribusi rating dan ulasan yang perlu ditindaklanjuti"></figure>
+      <div class="ann" data-rv><span class="lab" data-id="Area 04">Area 04</span><h3 data-id="Menjaga kualitas mengajar">Keeping teaching quality up</h3><p data-id="Distribusi rating menunjukkan kondisi keseluruhan, sementara daftar “Needs Attention” mengangkat ulasan bintang satu dan dua agar bisa segera ditindaklanjuti.">The rating distribution shows the overall picture, while the “Needs Attention” list pulls one- and two-star reviews up so they can be handled quickly.</p><ul><li data-id="Tren naik, stabil, atau turun per mentor">Rising, stable or falling trend per mentor</li><li data-id="Tombol tindak lanjut langsung di setiap ulasan">A follow-up button on every flagged review</li></ul></div>
+    </div>
+    <div class="gal">
+      <figure class="wide" data-rv><img src="img/hmd/payroll.webp" width="1037" height="908" loading="lazy" alt="Staff payroll screen with team table and payment summary" data-alt-id="Layar payroll staf dengan tabel tim dan ringkasan pembayaran"></figure>
+      <figure class="wide" data-rv><img src="img/hmd/withdrawal.webp" width="1037" height="747" loading="lazy" alt="Platform withdrawal screen with available balance and withdrawal history" data-alt-id="Layar penarikan platform dengan saldo tersedia dan riwayat penarikan"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="state" aria-labelledby="s7">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>07</em> &nbsp;·&nbsp; <span data-id="State">States</span></b><span data-id="Konfirmasi · Berhasil · Gagal">Confirm · Success · Failure</span></div>
+    <div class="two"><h2 id="s7" data-rv data-id="Aksi berisiko selalu menyebutkan akibatnya">Risky actions always say what they cost</h2><div data-rv><p data-id="Memblokir tutor berarti membatalkan sesi dan mengembalikan uang siswa. Angka itu ditulis di dialognya, bukan disembunyikan, supaya admin tahu persis apa yang akan terjadi sebelum menekan tombol merah.">Banning a tutor means cancelling sessions and refunding students. Those numbers are written in the dialog instead of hidden, so the admin knows exactly what happens before pressing the red button.</p></div></div>
+    <figure class="wide" data-rv style="margin-bottom:40px"><img src="img/hmd/modal.webp" width="1037" height="919" loading="lazy" alt="Ban confirmation dialog listing sessions to cancel, refund total and unpaid balance" data-alt-id="Dialog konfirmasi blokir berisi jumlah sesi yang dibatalkan, total refund, dan saldo tertahan"></figure>
+    <div class="kv" data-rv>
+      <div><b data-id="Konfirmasi">Confirm</b><span data-id="Menyebut nama, dampak, dan meminta alasan tertulis">Names the person, the impact, and asks for a written reason</span></div>
+      <div><b data-id="Berhasil">Success</b><span data-id="Menjelaskan apa yang sudah terjadi dan langkah berikutnya">Explains what happened and what to do next</span></div>
+      <div><b data-id="Gagal">Failure</b><span data-id="Menyebut penyebabnya dan memastikan tidak ada yang terpotong">Names the cause and confirms nothing was deducted</span></div>
+      <div><b data-id="Menu baris">Row menu</b><span data-id="Aksi aman di atas, aksi merusak di bawah dan berwarna merah">Safe actions on top, destructive ones below in red</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hasil" aria-labelledby="s8">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>08</em> &nbsp;·&nbsp; <span data-id="Hasil">Outcome</span></b><span data-id="Status · Serah terima">Status · Handover</span></div>
+    <div class="two"><h2 id="s8" data-rv data-id="Status proyek">Where the project stands</h2><div data-rv>
+      <p data-id="Konsol ini sudah selesai sebagai desain dan diserahkan ke klien, tapi belum dibangun menjadi produk. Jadi belum ada angka penggunaan yang bisa aku klaim di sini.">The console is finished as a design and handed over to the client, but it has not been built yet. So there are no usage numbers I can claim here.</p>
+      <p data-id="Yang bisa diukur adalah isinya: sepuluh area, tiga puluh tujuh layar, empat alur yang sebelumnya tidak ada, dan satu design system yang dipakai bareng aplikasinya.">What can be measured is the handover itself: ten areas, thirty-seven screens, four flows that did not exist before, and one design system shared with the app.</p></div></div>
+    <div class="g4">
+      <div class="stat" data-rv><b data-id="Belum rilis">Not released</b><span data-id="Status proyek saat ini">Current project status</span></div>
+      <div class="stat" data-rv><b data-count="37">37</b><span data-id="Layar diserahkan">Screens handed over</span></div>
+      <div class="stat" data-rv><b data-count="4">4</b><span data-id="Alur baru hasil audit">New flows from the audit</span></div>
+    </div>
+    <figure class="wide" data-rv style="margin-top:40px"><img src="img/hmd/login.webp" width="1037" height="738" loading="lazy" alt="Hai Mentor admin login screen with product preview on the left" data-alt-id="Layar login admin Hai Mentor dengan pratinjau produk di sisi kiri"></figure>
+  </div>
+</section>
+
+<section class="sec" id="belajar" aria-labelledby="s9">
+  <div class="wrap">
+    <div class="sh" data-rv><b><em>09</em> &nbsp;·&nbsp; <span data-id="Pembelajaran">Learnings</span></b><span data-id="Catatan pribadi">Personal notes</span></div>
+    <div class="two"><h2 id="s9" data-rv data-id="Yang aku bawa ke proyek berikutnya">What I take to the next project</h2><div data-rv><p data-id="Tiga hal yang paling terasa saat mengerjakan konsol ini.">Three things that stuck with me while designing this console.</p></div></div>
+    <div class="g3">
+      <div class="box" data-rv><span class="num t">1</span><h4 data-id="Dashboard dimulai dari data, bukan dari menu">A dashboard starts from data, not from menus</h4><p data-id="Menyusun daftar data yang dihasilkan aplikasi lebih dulu membuat celahnya terlihat sendiri.">Listing the data the app produces first made the gaps show themselves.</p></div>
+      <div class="box" data-rv><span class="num t">2</span><h4 data-id="Nama menu adalah janji">A menu name is a promise</h4><p data-id="Menu bernama “Payment Staff” yang isinya katalog video membuat orang berhenti percaya pada navigasinya.">A menu called “Payment Staff” that opened a video catalogue made people stop trusting the navigation.</p></div>
+      <div class="box" data-rv><span class="num t">3</span><h4 data-id="Tombol merah butuh angka">A red button needs numbers</h4><p data-id="Menulis berapa sesi yang batal dan berapa uang yang kembali membuat keputusan jadi lebih tenang.">Writing how many sessions get cancelled and how much money goes back makes the decision calmer.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{padding-block:8px 96px}
+.ncard{display:grid;grid-template-columns:555fr 556fr;gap:48px;align-items:center;background:var(--soft);border-radius:24px;padding:40px;transition:transform .3s,box-shadow .3s}
+.ncard:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(0,0,0,.4)}
+.ncard .c{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.ncard h3{font-size:40px;font-weight:600;margin:0;line-height:1.25}
+.ncard p{margin:0;font-size:18px;color:var(--grey)}
+.ncard .nbtn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;border-radius:100px;padding:14px 24px;font-weight:600;transition:background .2s}
+.ncard:hover .nbtn{background:#e86c00}
+.ncard .nimg{min-height:320px;width:100%;border-radius:18px;overflow:hidden;background:var(--photo)}
+.ncard .nimg img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:899px){.ncard{grid-template-columns:1fr}.ncard .nimg{order:-1;min-height:220px}}
+@media (max-width:767px){.next{padding-block:8px 56px}.ncard{padding:20px;gap:20px}.ncard h3{font-size:26px}.ncard p{font-size:16px}}
+</style>
+<section class="next" aria-labelledby="nx">
+  <div class="wrap">
+    <div class="sh" data-rv><b data-id="Proyek berikutnya">Next project</b><span data-id="Studi kasus lain">Another case study</span></div>
+    <a class="ncard" href="hai-mentor.html" data-rv>
+      <div class="c">
+        <h3 id="nx">Hai Mentor</h3>
+        <p data-id="Aplikasi mobile-nya: belajar private satu lawan satu dengan tutor, setiap sesi direkam.">The mobile app: one-on-one private tutoring, with every session recorded.</p>
+        <span class="nbtn" data-id="Lihat studi kasus">View case study <i aria-hidden="true">→</i></span>
+      </div>
+      <div class="nimg"><img src="img/hm/trio.webp" width="1200" height="900" loading="lazy" alt="Three Hai Mentor app screens" data-alt-id="Tiga layar aplikasi Hai Mentor"></div>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <small data-id="© 2026 Erlangga Mandala. Semua hak dilindungi.">© 2026 Erlangga Mandala. All rights reserved.</small>
+    <nav aria-label="Social">
+      <a href="https://dribbble.com/NestaMandala" target="_blank" rel="noopener">Dribbble</a><a href="https://www.behance.net/erlanggamandala" target="_blank" rel="noopener">Behance</a><a href="https://www.upwork.com/freelancers/~01c90cf891c070707c?mp_source=share" target="_blank" rel="noopener">Upwork</a><a href="https://www.instagram.com/nesta.ui/" target="_blank" rel="noopener">Instagram</a><a class="up" href="#top" data-id="Kembali ke atas ↑">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ---- language: English by default, shared with the home page ----
+  const els=[...document.querySelectorAll('[data-id]')];
+  els.forEach(e=>e.dataset.en=e.innerHTML);
+  const alts=[...document.querySelectorAll('[data-alt-id]')];alts.forEach(e=>e.dataset.altEn=e.alt);
+  const arias=[...document.querySelectorAll('[data-aria-id]')];arias.forEach(e=>e.dataset.ariaEn=e.getAttribute('aria-label'));
+  const titles={en:'Hai Mentor Case Study | Erlangga Mandala',id:'Studi Kasus Hai Mentor | Erlangga Mandala'};
+  let lang='en';try{const v=localStorage.getItem('lang');if(v==='id'||v==='en')lang=v}catch(e){}
+  const apply=l=>{lang=l;document.documentElement.lang=l;document.title=titles[l];
+    els.forEach(e=>{e.innerHTML=l==='id'?e.dataset.id:e.dataset.en});
+    alts.forEach(e=>e.alt=l==='id'?e.dataset.altId:e.dataset.altEn);arias.forEach(e=>e.setAttribute('aria-label',l==='id'?e.dataset.ariaId:e.dataset.ariaEn));
+    document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+    document.querySelectorAll('i.dot').forEach(d=>d.setAttribute('aria-label',d.classList.contains('no')?(l==='id'?'Tidak':'No'):(l==='id'?'Ya':'Yes')));
+    try{localStorage.setItem('lang',l)}catch(e){}};
+  apply(lang);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==lang)apply(b.dataset.lang)}));
+
+
+  // ---- extra motion ----
+  const splitH1=()=>{const h=document.getElementById('h1');let k=0;
+    const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=p;i.style.setProperty('--k',k++);w.append(i);f.append(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('w'))walk(c)})};
+    if(!reduce)walk(h)};
+  splitH1();
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(splitH1,0)));
+  document.querySelectorAll('.flows li,.sw div,.dots span').forEach(e=>{const p=e.parentElement;e.querySelector?.('i');(e.tagName==='DIV'?e.querySelector('i'):e).style.setProperty('--k',[...p.children].indexOf(e))});
+  document.querySelectorAll('.feat').forEach(g=>[...g.querySelectorAll(':scope>[data-rv]')].forEach((c,i)=>c.style.setProperty('--d',(i*70)+'ms')));
+  document.querySelectorAll('.sys .box,.tested .box').forEach(el=>{});
+  // parallax: hero images and phones drift gently with scroll
+  if(!reduce){const px=[...document.querySelectorAll('.hv img,.stage')];let ticking=0;
+    const run=()=>{ticking=0;const vh=innerHeight;px.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2)/vh;
+      if(el.tagName==='IMG')el.parentElement.style.transform=`translateY(${c*-24}px)`;else{const ss=el.querySelectorAll('.scr');ss.forEach((s,i)=>s.style.top=(c*(i?-40:30))+'px')}})};
+    addEventListener('scroll',()=>{if(!ticking){ticking=1;requestAnimationFrame(run)}},{passive:true});run()}
+
+  // ---- mobile menu ----
+  const burger=document.getElementById('burger'), sheet=document.getElementById('sheet');
+  const setMenu=o=>{sheet.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')};
+  burger.addEventListener('click',()=>setMenu(!sheet.classList.contains('open')));
+  sheet.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open')){setMenu(false);burger.focus()}});
+
+  // ---- reveal on scroll, with a short stagger inside grids ----
+  document.querySelectorAll('.g3,.g4,.feat,.pcards,.metas,.tested').forEach(g=>[...g.querySelectorAll(':scope>[data-rv]')].forEach((c,i)=>c.style.setProperty('--d',(i*90)+'ms')));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('[data-rv]').forEach(el=>io.observe(el));
+
+  // ---- count up the headline numbers ----
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);if(reduce)return;
+    const b=e.target,n=+b.dataset.count,pre=b.dataset.pre||'',suf=b.dataset.suf||'',t0=performance.now();
+    const tick=t=>{const p=Math.min(1,(t-t0)/1300);b.textContent=pre+Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(b=>cio.observe(b));
+
+  // ---- floating pill: shadow off the top, hide after 100px down, show after 40px up ----
+  const nav=document.querySelector('.nav'), bar=document.getElementById('progress');
+  new IntersectionObserver(([e])=>nav.classList.toggle('scrolled',!e.isIntersecting)).observe(document.getElementById('navSentinel'));
+  let last=scrollY, run=0, lock=0;
+  document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){lock=performance.now()+1600;nav.classList.remove('hide')}});
+  const onScroll=()=>{const y=scrollY,d=y-last;last=y;run=(Math.sign(d)===Math.sign(run))?run+d:d;
+    if(performance.now()<lock){run=0;nav.classList.remove('hide')}
+    else if(sheet.classList.contains('open')||y<160)nav.classList.remove('hide');
+    else if(run>100)nav.classList.add('hide');else if(run<-40)nav.classList.remove('hide');
+    const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?y/h:0)+')'};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  nav.addEventListener('focusin',()=>nav.classList.remove('hide'));
+}
+</script>
+<script src="js/smooth.js"></script>
+</body>
+</html>
