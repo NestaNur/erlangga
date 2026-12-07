@@ -77,12 +77,12 @@ main{padding-top:var(--navspace)}
       <a href="index.html#karya" class="on" aria-current="page" data-id="Studi Kasus">Case Studies</a><a href="index.html#layanan" data-id="Layanan">Services</a><a href="index.html#tentang" data-id="Tentang">About</a><a href="#kontak" data-id="Kontak">Contact</a>
     </nav>
     <div class="right glass"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button></div>
-    <a class="pill cv" href="#kontak">Download CV</a>
+    <a class="pill cv" href="cv/CV-Erlangga-Mandala-EN.pdf" download="CV Erlangga Mandala Pratama Nesta (EN).pdf">Download CV</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   </div>
   <nav class="sheet" id="sheet" aria-label="Mobile menu">
     <a href="index.html#karya" data-id="Studi Kasus">Case Studies</a><a href="index.html#layanan" data-id="Layanan">Services</a><a href="index.html#tentang" data-id="Tentang">About</a><a href="#kontak" data-id="Kontak">Contact</a>
-    <a class="pill cv" href="#kontak">Download CV</a>
+    <a class="pill cv" href="cv/CV-Erlangga-Mandala-EN.pdf" download="CV Erlangga Mandala Pratama Nesta (EN).pdf">Download CV</a>
   </nav>
 </header>
 
@@ -630,5 +630,24 @@ h3.sub{font-size:22px;font-weight:600;margin:48px 0 24px}
 }
 </script>
 <script src="js/smooth.js"></script>
+<script>
+/* Download CV: serve the file in the language currently selected */
+(function(){
+  var CV={en:'cv/CV-Erlangga-Mandala-EN.pdf', id:'cv/CV-Erlangga-Mandala-ID.pdf'};
+  var NAME={en:'CV Erlangga Mandala Pratama Nesta (EN).pdf', id:'CV Erlangga Mandala Pratama Nesta (ID).pdf'};
+  function sync(){
+    var l=(document.documentElement.lang==='id')?'id':'en';
+    document.querySelectorAll('a.cv').forEach(function(a){
+      a.setAttribute('href',CV[l]);
+      a.setAttribute('download',NAME[l]);
+      a.textContent=(l==='id')?'Unduh CV':'Download CV';
+    });
+  }
+  sync();
+  document.querySelectorAll('[data-lang]').forEach(function(b){
+    b.addEventListener('click',function(){setTimeout(sync,0)});
+  });
+})();
+</script>
 </body>
 </html>
