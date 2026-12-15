@@ -158,14 +158,14 @@ main{padding-top:var(--navspace)}
   <div class="wrap">
     <a class="logo glass" href="#top"><i aria-hidden="true"></i><span>Erlangga Mandala</span></a>
     <nav class="links glass" aria-label="Main" data-i18n-aria="aMain">
-      <span class="ind" aria-hidden="true"></span><a href="#karya" data-i18n="nWork">Case Studies</a><a href="#layanan" data-i18n="nServices">Services</a><a href="#tentang" data-i18n="nAbout">About</a><a href="#kontak" data-i18n="nContact">Contact</a>
+      <span class="ind" aria-hidden="true"></span><a href="#karya" data-i18n="nWork">Case Studies</a><a href="#pengalaman" data-i18n="nExp">Experience</a><a href="#layanan" data-i18n="nServices">Services</a><a href="#tentang" data-i18n="nAbout">About</a><a href="#kontak" data-i18n="nContact">Contact</a>
     </nav>
     <div class="right glass"><div class="lang" role="group" aria-label="Language" data-i18n-aria="aLang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button></div>
     <a class="pill cv" href="cv/CV-Erlangga-Mandala-EN.pdf" download="CV Erlangga Mandala Pratama Nesta (EN).pdf">Download CV</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   </div>
   <nav class="sheet" id="sheet" aria-label="Mobile menu" data-i18n-aria="aMobile">
-    <a href="#karya" data-i18n="nWork">Case Studies</a><a href="#layanan" data-i18n="nServices">Services</a><a href="#tentang" data-i18n="nAbout">About</a><a href="#kontak" data-i18n="nContact">Contact</a>
+    <a href="#karya" data-i18n="nWork">Case Studies</a><a href="#pengalaman" data-i18n="nExp">Experience</a><a href="#layanan" data-i18n="nServices">Services</a><a href="#tentang" data-i18n="nAbout">About</a><a href="#kontak" data-i18n="nContact">Contact</a>
     <a class="pill cv" href="cv/CV-Erlangga-Mandala-EN.pdf" download="CV Erlangga Mandala Pratama Nesta (EN).pdf">Download CV</a>
   </nav>
 </header>
@@ -202,6 +202,9 @@ main{padding-top:var(--navspace)}
 .info{display:flex;flex-direction:column;gap:16px}
 .years{display:flex;gap:8px;align-items:center}.years::before{content:"";width:1px;height:20px;background:var(--grey)}
 .role{font-size:32px;font-weight:600;line-height:1.25;margin:0}.role span{color:var(--grey)}
+.ubadges{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ub{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 12px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:15px;box-shadow:0 8px 20px -14px rgba(0,0,0,.35)}
+.ub b{font-weight:600}.ub small{color:var(--grey);font-size:13px;font-weight:500;padding-left:10px;border-left:1px solid var(--line)}
 .faces{display:flex}.faces i{width:40px;height:40px;border-radius:50%;background:#d9d9d9;border:1px solid #fff;margin-right:-16px}
 .quote{font-style:italic;line-height:1.7;margin:0}
 .by{font-size:14px;color:var(--grey);text-align:right;margin:0}
@@ -228,7 +231,7 @@ main{padding-top:var(--navspace)}
     <div class="info">
       <div class="years" data-i18n="years">4+ Years</div>
       <p class="role">UI/UX<br><span>Designer</span></p>
-      <div class="faces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ubadges"><span class="ub"><svg width="22" height="25" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1l15 8.5v19L17 37 2 28.5v-19z" fill="#8a8a8a"/><path d="M17 27V12m-6 6 6-6 6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Rising Talent</b><small>Upwork</small></span><span class="ub"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#04ca6e"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>100% Job Success Score</b></span></div>
       <p class="quote">“Erlangga delivered quickly and accurately”</p>
       <p class="by">- Ahmad</p>
     </div>
@@ -263,7 +266,7 @@ main{padding-top:var(--navspace)}
     <span class="sep" aria-hidden="true"></span>
     <div class="t-col">
       <div class="score"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#ff7700"/></svg>5.0</div>
-      <div class="t-sub" data-i18n="sat">90% of clients are very satisfied</div>
+      <div class="t-sub" data-i18n="sat">99% five-star reviews, 100% Job Success Score</div>
     </div>
     <span class="sep" aria-hidden="true"></span>
     <div class="t-col">
@@ -311,6 +314,29 @@ main{padding-top:var(--navspace)}
 .tagset span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:#fff;color:var(--ink)}
 .minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
 .minis .shot{height:220px}
+/* experience */
+.xp{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.xp-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding-block:32px;border-top:1px solid var(--line)}
+.xp-row:last-child{border-bottom:1px solid var(--line)}
+.xp-when{font-weight:600;color:var(--ink);display:flex;flex-direction:column;gap:6px;position:relative;padding-left:22px}
+.xp-when::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.xp-when small{font-weight:500;color:var(--grey);font-size:14px}
+.xp-what{display:flex;flex-direction:column;gap:28px}
+.xp-role h3{font-size:22px;line-height:1.3;font-weight:600;margin:0}
+.xp-role h3 span{color:var(--grey);font-weight:500}
+.xp-role ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--grey);line-height:1.6;max-width:70ch}
+.xp-role li::marker{color:var(--orange)}
+.xp-role p{margin:10px 0 0;color:var(--grey);line-height:1.6;max-width:70ch}
+.xp-role+.xp-role{padding-top:28px;border-top:1px dashed var(--line)}
+.xp-link{display:inline-flex;margin-top:14px;font-weight:600;color:var(--orange)}
+.xp-link:hover{text-decoration:underline}
+.xp-edu{display:grid;gap:10px;color:var(--grey)}.xp-edu b{color:var(--ink);font-weight:600}
+@media (max-width:767px){.xp-row{grid-template-columns:1fr;gap:12px;padding-block:24px}.xp-role h3{font-size:18px}}
+
+/* one or two cards left over: fill the row instead of leaving empty columns */
+.minis .work:only-child{grid-column:1/-1}
+.minis:has(>.work:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:768px){.minis .work:only-child{display:grid;grid-template-columns:815fr 392fr;align-items:center;gap:32px}.minis .work:only-child .shot{height:420px}}
 /* best-in spotlight */
 .spot{display:grid;grid-template-columns:5fr 7fr;min-height:440px;background:#0a0a0a;color:#fff;border-radius:24px;overflow:hidden;position:relative;transition:transform .3s,box-shadow .3s}
 .spot:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
@@ -321,9 +347,7 @@ main{padding-top:var(--navspace)}
 .spot .sum{margin:0;color:#b5b5b5;line-height:1.7;max-width:34ch}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
 .client{font-size:13px;color:#8a8a8a;line-height:1.5}.client b{display:block;color:#e8e8e8;font-weight:600;font-size:14px}
-.vbtn{background:#fff;color:var(--ink);font-weight:600;font-size:15px;padding:12px 12px 12px 20px;border-radius:99px;display:inline-flex;gap:12px;align-items:center;white-space:nowrap;transition:transform .2s}
-.vbtn i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;transition:transform .25s}
-.spot:hover .vbtn i{transform:translateX(3px)}
+.vbtn{background:#fff;color:var(--ink);font-weight:600;font-size:15px;padding:14px 24px;border-radius:99px;display:inline-flex;gap:12px;align-items:center;white-space:nowrap;transition:transform .2s}
 .vis{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 70% 35%,#3a2412 0%,#1b1512 45%,#121212 100%)}
 .vis::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--orange);filter:blur(110px);opacity:.28;right:12%;top:8%;animation:glow 8s ease-in-out infinite}
 @keyframes glow{50%{transform:translate(-40px,30px) scale(1.1);opacity:.36}}
@@ -357,7 +381,7 @@ main{padding-top:var(--navspace)}
   .vis{min-height:230px}.ph{width:96px;height:194px;border-radius:20px;border-width:4px}.ph+.ph{margin-left:-20px;transform:translateY(16px) rotate(7deg)}
   .win{width:250px;height:170px}.kpi{padding:10px 12px;min-width:0;border-radius:14px}.kpi b{font-size:18px}.kpi small{font-size:11px}.kpi.k1{left:12px;bottom:12px}.kpi.k2{display:none}
   .spot .txt{padding:22px 20px 20px;gap:18px}.spot h3{font-size:24px;margin-bottom:8px}.spot .sum{font-size:14px}
-  .foot{flex-direction:column;align-items:stretch;gap:14px}.vbtn{justify-content:space-between}
+  .foot{flex-direction:column;align-items:stretch;gap:14px}.vbtn{justify-content:center}
 }
 .meta{display:flex;flex-direction:column;gap:16px}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
@@ -382,7 +406,6 @@ main{padding-top:var(--navspace)}
       <div class="res-row"><span id="fRes" aria-live="polite"></span><button type="button" class="reset" id="fReset" data-i18n="reset">Reset filters</button></div>
     </div>
     <div id="projGrid"></div>
-    <p class="sample" data-i18n="sample">Hai Mentor is a real case study; the other projects are samples until their case studies are added.</p>
 </div>
   </div>
 </section>
@@ -424,6 +447,41 @@ main{padding-top:var(--navspace)}
   .fb-q{font-size:16px}.fb-top{grid-template-columns:1fr}.fb-top .co{display:none}.pager{justify-content:flex-end;margin:0}
 }
 </style>
+<section class="band" id="pengalaman" aria-labelledby="xp-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="label" style="align-self:flex-start" data-i18n="xLabel">Experience</span>
+      <h2 id="xp-h" data-i18n="xTitle">x</h2>
+    </div>
+    <div class="xp" data-rv>
+      <div class="xp-row">
+        <div class="xp-when"><span data-i18n="xD1">Dec 2025 – Present</span><small>Upwork</small></div>
+        <div class="xp-what"><div class="xp-role">
+          <h3 data-i18n="xR1">x</h3>
+          <ul><li data-i18n="xB1a">x</li><li data-i18n="xB1b">x</li><li data-i18n="xB1c">x</li></ul>
+        </div></div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-when"><span data-i18n="xD2">Dec 2021 – Jan 2026</span><small>Hai Mentor</small></div>
+        <div class="xp-what">
+          <div class="xp-role">
+            <h3 data-i18n="xR2">x</h3>
+            <ul><li data-i18n="xB2a">x</li><li data-i18n="xB2b">x</li><li data-i18n="xB2c">x</li></ul>
+            <a class="xp-link" href="#karya" data-i18n="xLink">See the case studies →</a>
+          </div>
+          <div class="xp-role">
+            <h3 data-i18n="xR3">x</h3>
+            <p data-i18n="xB3">x</p>
+          </div>
+        </div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-when"><span data-i18n="xD3">Education</span></div>
+        <div class="xp-what"><div class="xp-edu"><span data-i18n="xE1">x</span><span data-i18n="xE2">x</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="band fb" id="ulasan" aria-labelledby="fb-h">
   <div class="wrap">
     <div class="head">
@@ -537,7 +595,30 @@ main{padding-top:var(--navspace)}
 .go span{width:32px;height:32px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .2s}
 .go:hover span{transform:translateX(3px)}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.pics i{background:#d9d9d9;border-radius:16px;min-height:435px}
+.pc{border-radius:16px;min-height:435px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.pc-status{background:#fff;color:var(--ink);padding:24px;justify-content:space-between;gap:18px}
+.pc-tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;background:#eafaf2;color:#0a7a45}
+.pc-dot{display:inline-block;flex:none;position:static;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(4,202,110,.5);animation:ping 2.4s infinite}
+.pc-who{display:flex;align-items:center;gap:14px}
+.pc-who img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.pc-who h3{font-size:22px;line-height:1.25;font-weight:600;margin:0}
+.pc-who span{color:var(--grey);font-size:15px}
+.pc-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc-stats div{background:var(--soft);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.pc-stats b{font-size:28px;line-height:1.2;font-weight:700}
+.pc-stats span{font-size:13px;line-height:1.35;color:var(--grey)}
+.pc-skills{display:flex;flex-wrap:wrap;gap:8px}
+.pc-skills span{font-size:13px;font-weight:500;padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--grey)}
+.pc-btns{display:flex;flex-direction:column;gap:10px}
+.pc-btns .pill{justify-content:center;height:48px;font-size:15px;font-weight:600;border-radius:99px;display:inline-flex;align-items:center}
+.pc-b1{background:var(--orange);color:#fff}.pc-b1:hover{background:#e86c00}
+.pc-b2{border:1.5px solid var(--ink);color:var(--ink);background:transparent}.pc-b2:hover{background:var(--ink);color:#fff}
+.pc-work{background:linear-gradient(160deg,#eceeff,#d9dcff);transition:transform .3s,box-shadow .3s}
+.pc-work:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(0,0,0,.6)}
+.pc-work img{width:76%;height:auto;margin:28px auto 0;display:block;border-radius:26px 26px 0 0;box-shadow:0 20px 40px -20px rgba(40,40,120,.5);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pc-work:hover img{transform:translateY(-8px)}
+.pc-cap{position:absolute;left:0;right:0;bottom:0;padding:56px 24px 22px;background:linear-gradient(180deg,rgba(236,238,255,0),#eceeff 55%);color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.pc-cap b{font-size:20px;font-weight:600}.pc-cap span{color:#4a4cc2;font-weight:600;font-size:15px}
 @media (max-width:899px){.cta-dark .wrap{grid-template-columns:1fr}.pics{display:none}}
 @media (max-width:767px){.cta-dark{padding-block:40px}.cd h2{font-size:24px}.contact{grid-template-columns:1fr}.contact i{width:40px;height:40px}.contact b{font-size:16px;margin-bottom:4px}.contact span{font-size:14px}}
 </style>
@@ -546,12 +627,24 @@ main{padding-top:var(--navspace)}
     <div class="cd">
       <h2 id="cd-h" data-i18n="cTitle">x</h2>
       <div class="contact">
-        <a href="tel:+62895378244478"><i aria-hidden="true"></i><div><b data-i18n="call">Call me</b><span>+62 895 3782 444 78</span></div></a>
-        <a href="mailto:erlanggamandala13@gmail.com"><i aria-hidden="true"></i><div><b data-i18n="mail">Send an email</b><span>erlanggamandala13@gmail.com</span></div></a>
+        <a href="tel:+62895378244478"><div><b data-i18n="call">Call me</b><span>+62 895 3782 444 78</span></div></a>
+        <a href="mailto:erlanggamandala13@gmail.com"><div><b data-i18n="mail">Send an email</b><span>erlanggamandala13@gmail.com</span></div></a>
       </div>
-      <a class="pill go" href="mailto:erlanggamandala13@gmail.com"><em data-i18n="ctaMain" style="font-style:normal">Discuss your project</em><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10h12m0 0-3-3m3 3-3 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="pill go" href="mailto:erlanggamandala13@gmail.com"><em data-i18n="cBtn" style="font-style:normal">Let’s talk</em><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10h12m0 0-3-3m3 3-3 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
-    <div class="pics" aria-hidden="true"><i></i><i></i></div>
+    <div class="pics">
+      <div class="pc pc-status">
+        <span class="pc-tag"><span class="pc-dot" aria-hidden="true"></span><span data-i18n="avail">x</span></span>
+        <div class="pc-who"><img src="img/profile.webp" width="64" height="64" alt="" data-i18n-alt="alt"><div><h3>Erlangga Mandala</h3><span data-i18n="pRole">UI/UX Designer</span></div></div>
+        <div class="pc-stats"><div><b>4+</b><span data-i18n="pS1">x</span></div><div><b>99%</b><span data-i18n="pS2">x</span></div></div>
+        <div class="pc-skills"><span>Figma</span><span>Design System</span><span>User Research</span></div>
+        <div class="pc-btns"><a class="pill cv pc-b1" href="cv/CV-Erlangga-Mandala-EN.pdf" download>Download CV</a><a class="pill pc-b2" href="https://www.linkedin.com/in/erlangga-mandala-057195220/" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+      <a class="pc pc-work" href="hai-mentor.html">
+        <img src="img/hm/s-home.webp" width="600" height="1304" alt="" data-i18n-alt="pAlt">
+        <span class="pc-cap"><b>Hai Mentor</b><span data-i18n="pLink">x</span></span>
+      </a>
+    </div>
   </div>
 </section>
 </main>
@@ -562,13 +655,13 @@ main{padding-top:var(--navspace)}
 {
   // ---- language: English by default, Indonesian on request ----
   const T={
-    en:{title:'Erlangga Mandala | UI/UX Designer',nWork:'Case Studies',nServices:'Services',nAbout:'About',nContact:'Contact',
+    en:{cTitle:"<b>Open to full-time UI/UX Designer roles.</b> Is your team looking for a designer? Let’s talk.",cBtn:"Let’s talk",avail:"Open to full-time roles",pRole:"UI/UX Designer",pS1:"years of experience",pS2:"five-star reviews",pLink:"See the case study →",pAlt:"Hai Mentor home screen",nExp:'Experience',xLabel:"Experience",xTitle:"<b>Where I’ve worked,</b> and what I did there.",xR1:"UI/UX Designer <span>· Freelance on Upwork</span>",xB1a:"Designed interfaces for global clients, with 99% five-star reviews and a 100% Job Success Score.",xB1b:"Earned the Rising Talent badge for consistent design quality, including app assets for a caregiver platform.",xB1c:"Turned clients’ business visions into wireframes, prototypes and high-fidelity designs ready for development.",xD2:"Dec 2021 – Jan 2026",xR2:"UI/UX Designer <span>· Hai Mentor</span>",xB2a:"The only UI/UX designer, working directly with stakeholders, tutors and the team, from research to a design system and 90 high-fidelity screens.",xB2b:"Ran in-depth interviews with prospective users and screened respondents strictly so the findings could be trusted.",xB2c:"Simplified a complex payment flow and redesigned private mentoring so users and tutors can start sessions without an admin.",xLink:"See the case studies →",xR3:"Marketing, Content Planner &amp; Graphic Designer <span>· Hai Ngaji, 2 years</span>",xB3:"Planned content, handled marketing and created graphic design for Hai Ngaji, another Hai Mentor product.",xD3:"Education",xE1:"<b>Google UX Design</b> certificate · January 2026",xE2:"<b>Multimedia</b> · SMKN 3 Bandung · 2018 – 2021",xD1:"Dec 2025 – Present",title:'Erlangga Mandala | UI/UX Designer',nWork:'Case Studies',nServices:'Services',nAbout:'About',nContact:'Contact',
       hello:'Hi, I’m Erlangga Mandala Pratama Nesta',h1:'UI/UX Designer for <em>Startups &amp; Product Teams.</em>',
       lead:'4+ years designing mobile apps, websites, and dashboards, from research to developer-ready designs.',
-      ctaMain:'Discuss your project',ctaWork:'See my work',avail:'Available for new projects',years:'4+ Years',alt:'Portrait of Erlangga Mandala',
-      rt:'Rising Talent on Upwork',sat:'90% of clients are very satisfied',insT:'What clients value',c1:'Committed to quality',c2:'Solution-oriented',c3:'Professional',
+      ctaMain:'Discuss your project',ctaWork:'See my work',years:'4+ Years',alt:'Portrait of Erlangga Mandala',
+      rt:'Rising Talent on Upwork',sat:'99% five-star reviews, 100% Job Success Score',insT:'What clients value',c1:'Committed to quality',c2:'Solution-oriented',c3:'Professional',
       wLabel:'Featured Projects',wTitle:'Selected Work',wSub:'From business idea and research to high-fidelity design: products that look good and that users actually need.',
-      view:'View project →',aType:'Project type',aInd:'Industry',reset:'Reset filters',sample:'Hai Mentor and Hai Mentor Dashboard are real case studies; the other projects are samples until their case studies are added.',tAll:'All',tMobile:'Mobile App',tWeb:'Website',tDash:'Dashboard',iAll:'All industries',iEdu:'Education',iFin:'Finance',iHealth:'Health',iEcom:'E-commerce',iFnb:'F&B',bestIn:'Best in',viewCase:'View case study',sum:'One or two sentences on the problem you solved and what you designed.',client:'Client name',roleLine:'Your role · duration',kpiV:'Key result',kpiL:'what changed',kpiL2:'second metric',resAll:'Showing all <b>{n} project{s}</b> across <b>all industries</b>',resF:'Showing <b>{n} {type}</b> project{s} in <b>{ind}</b>',projects:'projects',pTitle:'Project title',pCat:'Category',pDesc:'Short description',
+      view:'View project →',aType:'Project type',aInd:'Industry',reset:'Reset filters',sample:'Hai Mentor, Hai Mentor Dashboard, FocusUp and GO-VISION are real case studies; the other projects are samples until their case studies are added.',tAll:'All',tMobile:'Mobile App',tWeb:'Website',tDash:'Dashboard',iAll:'All industries',iEdu:'Education',iFin:'Finance',iHealth:'Health',iEcom:'E-commerce',iFnb:'F&B',iProd:'Productivity',bestIn:'Best in',viewCase:'View case study',sum:'One or two sentences on the problem you solved and what you designed.',client:'Client name',roleLine:'Your role · duration',kpiV:'Key result',kpiL:'what changed',kpiL2:'second metric',resAll:'Showing all <b>{n} project{s}</b> across <b>all industries</b>',resF:'Showing <b>{n} {type}</b> project{s} in <b>{ind}</b>',projects:'projects',pTitle:'Project title',pCat:'Category',
       fbTitle:'What clients say<br>about my work',fbSub:'Real reviews from clients, from long-term partnerships to one-off projects.',onUp:'on Upwork',more:'See all feedback on Upwork →',endorsed:'Endorsed by client',starsN:'{n} out of 5 stars',
       sTitle:'Not sure which service you need?',sSub:'Tell me about your product, and we’ll figure out together where to start: design, development, or promotion.',sLink:'Book a free consultation →',
       s1t:'UI/UX Design',s1p:'Validate your business idea and build a strong foundation for your product. We start with market research and validation, then move to high-fidelity design. The result: a clear design direction, ready to build without rounds of major revisions.',
@@ -576,17 +669,17 @@ main{padding-top:var(--navspace)}
       s3t:'Social Media Design',s3p:'Even the best product won’t get noticed without the right promotion. I help build your product’s visibility with graphic design and promo videos that match your brand identity. The result: an audience that recognizes and trusts your product on social media.',
       aLabel:'About',aTitle:'<b>Designing products from scratch,</b> from market research to design systems that engineering teams use every day.',
       f1:'Research',f2:'Design system',f3:'Launch',
-      cTitle:'<b>Experienced in working with brands and founders.</b> Ready to bring your business idea to life? Let’s start the conversation.',
+      
       call:'Call me',mail:'Send an email',
       aMain:'Main',aLang:'Language',aMobile:'Mobile menu',aTrust:'Track record',aPrev:'Previous review',aNext:'Next review',aTop:'Back to top',aOpen:'Open menu',aClose:'Close menu',stars:'5 out of 5 stars',
       rName:'Name',rRole:'Role',rRole1:'Product Designer at Indihome'},
-    id:{title:'Erlangga Mandala | UI/UX Designer',nWork:'Studi Kasus',nServices:'Layanan',nAbout:'Tentang',nContact:'Kontak',
+    id:{cTitle:"<b>Terbuka untuk peran UI/UX Designer full-time.</b> Tim kamu sedang mencari desainer? Yuk, ngobrol.",cBtn:"Yuk, ngobrol",avail:"Terbuka untuk full-time",pRole:"UI/UX Designer",pS1:"tahun pengalaman",pS2:"ulasan bintang 5",pLink:"Lihat studi kasusnya →",pAlt:"Layar beranda Hai Mentor",nExp:'Pengalaman',xLabel:"Pengalaman",xTitle:"<b>Tempat aku bekerja,</b> dan apa yang kukerjakan.",xR1:"UI/UX Designer <span>· Freelance di Upwork</span>",xB1a:"Mendesain antarmuka untuk klien global, dengan 99% ulasan bintang lima dan Job Success Score 100%.",xB1b:"Meraih badge Rising Talent berkat kualitas desain yang konsisten, termasuk aset aplikasi untuk platform pengasuh.",xB1c:"Mengubah visi bisnis klien menjadi wireframe, prototipe, dan desain high fidelity yang siap dikembangkan.",xD2:"Des 2021 – Jan 2026",xR2:"UI/UX Designer <span>· Hai Mentor</span>",xB2a:"Satu-satunya UI/UX designer, bekerja langsung dengan stakeholder, tutor, dan tim, dari riset sampai design system dan 90 layar high fidelity.",xB2b:"Menjalankan wawancara mendalam dengan calon pengguna dan menyaring responden dengan ketat agar temuannya bisa dipercaya.",xB2c:"Menyederhanakan alur pembayaran yang rumit dan mendesain ulang mentoring private agar pengguna dan tutor bisa memulai sesi tanpa admin.",xLink:"Lihat studi kasusnya →",xR3:"Marketing, Content Planner &amp; Graphic Designer <span>· Hai Ngaji, 2 tahun</span>",xB3:"Merencanakan konten, mengurus marketing, dan membuat desain grafis untuk Hai Ngaji, produk lain dari Hai Mentor.",xD3:"Pendidikan",xE1:"<b>Google UX Design</b> sertifikat · Januari 2026",xE2:"<b>Multimedia</b> · SMKN 3 Bandung · 2018 – 2021",xD1:"Des 2025 – Sekarang",title:'Erlangga Mandala | UI/UX Designer',nWork:'Studi Kasus',nServices:'Layanan',nAbout:'Tentang',nContact:'Kontak',
       hello:'Hai, aku Erlangga Mandala Pratama Nesta',h1:'UI/UX Designer untuk <em>Startup &amp; Tim Produk.</em>',
       lead:'4+ tahun merancang aplikasi mobile, website, dan dashboard, dari riset sampai desain siap dikerjakan engineer.',
-      ctaMain:'Diskusikan proyekmu',ctaWork:'Lihat karya',avail:'Terbuka untuk proyek baru',years:'4+ Tahun',alt:'Foto Erlangga Mandala',
-      rt:'Rising Talent di Upwork',sat:'90% klien sangat puas',insT:'Yang dihargai klien',c1:'Berkomitmen pada kualitas',c2:'Berorientasi solusi',c3:'Profesional',
+      ctaMain:'Diskusikan proyekmu',ctaWork:'Lihat karya',years:'4+ Tahun',alt:'Foto Erlangga Mandala',
+      rt:'Rising Talent di Upwork',sat:'99% ulasan bintang lima, 100% Job Success Score',insT:'Yang dihargai klien',c1:'Berkomitmen pada kualitas',c2:'Berorientasi solusi',c3:'Profesional',
       wLabel:'Proyek Unggulan',wTitle:'Karya Pilihan',wSub:'Dari ide bisnis dan riset sampai desain high fidelity: produk yang bukan cuma indah, tapi benar-benar dibutuhkan pengguna.',
-      view:'Lihat proyek →',aType:'Jenis proyek',aInd:'Industri',reset:'Reset filter',sample:'Hai Mentor dan Hai Mentor Dashboard adalah studi kasus asli; proyek lain masih contoh sampai studi kasusnya ditambahkan.',tAll:'Semua',tMobile:'Mobile App',tWeb:'Website',tDash:'Dashboard',iAll:'Semua industri',iEdu:'Edukasi',iFin:'Finansial',iHealth:'Kesehatan',iEcom:'E-commerce',iFnb:'F&B',bestIn:'Terbaik di',viewCase:'Lihat studi kasus',sum:'Satu atau dua kalimat tentang masalah yang kamu selesaikan dan apa yang kamu desain.',client:'Nama klien',roleLine:'Peranmu · durasi',kpiV:'Hasil utama',kpiL:'apa yang berubah',kpiL2:'metrik kedua',resAll:'Menampilkan semua <b>{n} proyek</b> di <b>semua industri</b>',resF:'Menampilkan <b>{n} proyek {type}</b> di <b>{ind}</b>',projects:'proyek',pTitle:'Judul proyek',pCat:'Kategori',pDesc:'Deskripsi singkat',
+      view:'Lihat proyek →',aType:'Jenis proyek',aInd:'Industri',reset:'Reset filter',sample:'Hai Mentor, Hai Mentor Dashboard, FocusUp, dan GO-VISION adalah studi kasus asli; proyek lain masih contoh sampai studi kasusnya ditambahkan.',tAll:'Semua',tMobile:'Mobile App',tWeb:'Website',tDash:'Dashboard',iAll:'Semua industri',iEdu:'Edukasi',iFin:'Finansial',iHealth:'Kesehatan',iEcom:'E-commerce',iFnb:'F&B',iProd:'Produktivitas',bestIn:'Terbaik di',viewCase:'Lihat studi kasus',sum:'Satu atau dua kalimat tentang masalah yang kamu selesaikan dan apa yang kamu desain.',client:'Nama klien',roleLine:'Peranmu · durasi',kpiV:'Hasil utama',kpiL:'apa yang berubah',kpiL2:'metrik kedua',resAll:'Menampilkan semua <b>{n} proyek</b> di <b>semua industri</b>',resF:'Menampilkan <b>{n} proyek {type}</b> di <b>{ind}</b>',projects:'proyek',pTitle:'Judul proyek',pCat:'Kategori',
       fbTitle:'Apa kata klien<br>tentang kerja aku',fbSub:'Ulasan asli dari klien, baik kerja sama jangka panjang maupun proyek lepas.',onUp:'di Upwork',more:'Lihat feedback selengkapnya di Upwork →',endorsed:'Direkomendasikan klien',starsN:'{n} dari 5 bintang',
       sTitle:'Belum yakin butuh layanan yang mana?',sSub:'Ceritakan kebutuhan produkmu, nanti kita tentukan bersama harus mulai dari mana: desain, development, atau promosi.',sLink:'Konsultasi gratis →',
       s1t:'UI/UX Design',s1p:'Validasi ide bisnismu dan bangun fondasi produk yang kuat. Kita mulai dari riset pasar dan validasi, lalu lanjut ke desain high fidelity. Hasilnya: arah desain yang jelas dan siap dikembangkan, tanpa bolak-balik revisi besar.',
@@ -594,7 +687,7 @@ main{padding-top:var(--navspace)}
       s3t:'Desain Media Sosial',s3p:'Produk sebagus apa pun tidak akan dikenal tanpa promosi yang tepat. Aku bantu membangun visibilitas produkmu lewat desain grafis dan video promosi yang konsisten dengan identitas brand. Hasilnya: audiens mengenali dan percaya pada produkmu.',
       aLabel:'Tentang',aTitle:'<b>Merancang produk dari nol,</b> dari riset pasar hingga design system yang benar-benar dipakai tim engineering sehari-hari.',
       f1:'Riset',f2:'Design system',f3:'Peluncuran',
-      cTitle:'<b>Berpengalaman bekerja bersama brand dan founder.</b> Siap mewujudkan ide bisnismu? Yuk, mulai diskusi.',
+      
       call:'Hubungi aku',mail:'Kirim email',
       aMain:'Utama',aLang:'Bahasa',aMobile:'Menu ponsel',aTrust:'Rekam jejak',aPrev:'Ulasan sebelumnya',aNext:'Ulasan berikutnya',aTop:'Kembali ke atas',aOpen:'Buka menu',aClose:'Tutup menu',stars:'5 dari 5 bintang',
       rName:'Nama',rRole:'Jabatan',rRole1:'Product Designer di Indihome'}
@@ -646,36 +739,37 @@ main{padding-top:var(--navspace)}
   const PROJECTS=[
     {type:'mobile',ind:'edu',rank:1,real:'hm',href:'hai-mentor.html',img:'img/hm/trio.webp',year:'2026'},
     {type:'dash',ind:'edu',rank:2,real:'hmd',href:'hai-mentor-dashboard.html',img:'img/hmd/thumb.webp',year:'2026'},
-    {type:'mobile',ind:'health',rank:3,href:'case-study.html'},{type:'dash',ind:'fin',rank:4},
-    {type:'mobile',ind:'ecom',rank:5},{type:'web',ind:'health',rank:6},{type:'web',ind:'edu',rank:7},
-    {type:'mobile',ind:'fin',rank:8},{type:'web',ind:'ecom',rank:9}
+    {type:'mobile',ind:'prod',rank:3,real:'fu',href:'focusup.html',img:'img/fu/thumb.webp',year:'2026'},
+    {type:'web',ind:'ecom',rank:4,real:'gv',href:'govision.html',img:'img/gv/thumb.webp',year:'2026'},
   ];
   // teks proyek asli (EN/ID)
-  const REAL={hm:{en:{title:'Hai Mentor',desc:'A one-on-one tutoring app where every session is recorded.',sum:'Private learning with experienced tutors by chat or video, built from six research pain points. All 5 test participants completed every task.',client:'Client: Fauzan Azima',role:'UI/UX Designer · about 2 months',k1:'5/5',k1l:'testers completed every task',k2:'7',k2l:'core features'},
-    id:{title:'Hai Mentor',desc:'Aplikasi belajar private satu lawan satu, setiap sesi direkam.',sum:'Belajar private dengan tutor berpengalaman lewat chat atau video, dirancang dari enam pain point hasil riset. Kelima partisipan tes menyelesaikan semua task.',client:'Klien: Fauzan Azima',role:'UI/UX Designer · ± 2 bulan',k1:'5/5',k1l:'partisipan selesaikan semua task',k2:'7',k2l:'fitur inti'}},
-    hmd:{en:{title:'Hai Mentor Dashboard',desc:'The admin console behind the tutoring app: sessions, payouts and approvals.',sum:'An audit of the first dashboard found four blind spots, so the console was rebuilt around ten areas and thirty-seven screens — including live mentoring sessions and tutor payouts.',client:'Client: Fauzan Azima',role:'UI/UX Designer · about 2 months',k1:'37',k1l:'high-fidelity screens',k2:'4',k2l:'new flows added'},
-      id:{title:'Hai Mentor Dashboard',desc:'Konsol admin di balik aplikasinya: sesi, pencairan dana, dan approval.',sum:'Audit dashboard pertama menemukan empat titik buta, jadi konsolnya disusun ulang menjadi sepuluh area dan tiga puluh tujuh layar — termasuk sesi mentoring langsung dan pencairan dana tutor.',client:'Klien: Fauzan Azima',role:'UI/UX Designer · ± 2 bulan',k1:'37',k1l:'layar high fidelity',k2:'4',k2l:'alur baru ditambahkan'}}};
+  const REAL={gv:{"en":{"title":"GO-VISION","desc":"A landing page concept for a VR headset you can rent or buy.","sum":"A desktop landing page for a VR headset aimed at creative work, redesigned to be fuller and tidier, with renting and buying compared side by side.","client":"Personal project","role":"UI/UX Designer · 2 days","k1":"10","k1l":"page sections","k2":"2","k2l":"ways to get it"},"id":{"title":"GO-VISION","desc":"Konsep landing page headset VR yang bisa disewa atau dibeli.","sum":"Landing page desktop untuk headset VR bagi pekerja kreatif, didesain ulang agar lebih lengkap dan rapi, dengan pilihan sewa dan beli berdampingan.","client":"Proyek pribadi","role":"UI/UX Designer · 2 hari","k1":"10","k1l":"bagian halaman","k2":"2","k2l":"pilihan akses"}},hm:{en:{title:'Hai Mentor',desc:'A one-on-one tutoring app where every session is recorded.',sum:'Private learning with experienced tutors by chat or video, built from six research pain points. All 5 test participants completed every task.',client:'Company: Hai Mentor',role:'UI/UX Designer · latest design, about 2 months',k1:'5/5',k1l:'testers completed every task',k2:'7',k2l:'core features'},
+    id:{title:'Hai Mentor',desc:'Aplikasi belajar private satu lawan satu, setiap sesi direkam.',sum:'Belajar private dengan tutor berpengalaman lewat chat atau video, dirancang dari enam pain point hasil riset. Kelima partisipan tes menyelesaikan semua task.',client:'Perusahaan: Hai Mentor',role:'UI/UX Designer · desain terbaru, ± 2 bulan',k1:'5/5',k1l:'partisipan selesaikan semua task',k2:'7',k2l:'fitur inti'}},
+    hmd:{en:{title:'Hai Mentor Dashboard',desc:'The admin console behind the tutoring app: sessions, payouts and approvals.',sum:'An audit of the first dashboard found four blind spots, so the console was rebuilt around ten areas and thirty-seven screens — including live mentoring sessions and tutor payouts.',client:'Company: Hai Mentor',role:'UI/UX Designer · latest design, about 2 months',k1:'37',k1l:'high-fidelity screens',k2:'4',k2l:'new flows added'},
+      id:{title:'Hai Mentor Dashboard',desc:'Konsol admin di balik aplikasinya: sesi, pencairan dana, dan approval.',sum:'Audit dashboard pertama menemukan empat titik buta, jadi konsolnya disusun ulang menjadi sepuluh area dan tiga puluh tujuh layar — termasuk sesi mentoring langsung dan pencairan dana tutor.',client:'Perusahaan: Hai Mentor',role:'UI/UX Designer · desain terbaru, ± 2 bulan',k1:'37',k1l:'layar high fidelity',k2:'4',k2l:'alur baru ditambahkan'}},
+    fu:{en:{title:'FocusUp',desc:'A focus app for remote workers: isolate mode, a personal schedule and an assistant.',sum:'A productivity app that protects deep work and rest. Isolate mode mutes distractions, a time-blocked schedule keeps breaks in the day, and the assistant Ecclesia keeps people company. Forty high-fidelity screens, from onboarding to offline.',client:'Personal project',role:'UI/UX Designer',k1:'40',k1l:'high-fidelity screens',k2:'3',k2l:'core ideas'},
+      id:{title:'FocusUp',desc:'Aplikasi fokus untuk pekerja remote: mode isolasi, jadwal pribadi, dan asisten.',sum:'Aplikasi produktivitas yang menjaga deep work sekaligus istirahat. Mode isolasi membungkam gangguan, jadwal berbasis blok waktu menjaga jeda, dan asisten Ecclesia menemani pengguna. Empat puluh layar high fidelity, dari onboarding sampai offline.',client:'Proyek pribadi',role:'UI/UX Designer',k1:'40',k1l:'layar high fidelity',k2:'3',k2l:'ide inti'}}};
   const R=(p,k)=>p.real?REAL[p.real][document.documentElement.lang==='id'?'id':'en'][k]:null;
   const TYPES=[['all','tAll'],['mobile','tMobile'],['web','tWeb'],['dash','tDash']];
-  const INDS=[['all','iAll'],['edu','iEdu'],['fin','iFin'],['health','iHealth'],['ecom','iEcom'],['fnb','iFnb']];
+  const INDS=[['all','iAll'],['edu','iEdu'],['fin','iFin'],['health','iHealth'],['ecom','iEcom'],['fnb','iFnb'],['prod','iProd']];
   const tName=k=>t(TYPES.find(x=>x[0]===k)[1]), iName=k=>t(INDS.find(x=>x[0]===k)[1]);
   let fType='all', fInd='all';
   const match=(p,ty=fType,ind=fInd)=>(ty==='all'||p.type===ty)&&(ind==='all'||p.ind===ind);
   const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const tagset=p=>`<div class="tagset"><span>${esc(tName(p.type))}</span><span>${esc(iName(p.ind))}</span></div>`;
   const card=(p,i=0)=>`<a class="work${p.real?' real':''}" href="${p.href||'case-study.html'}" style="--i:${i}"><div class="shot${p.img?' img':''}" data-cta="${esc(t('view'))}"${p.img?` style="background-image:url('${p.img}')"`:''}>${tagset(p)}</div><div class="meta"><div class="row"><b>${esc(R(p,'title')||t('pTitle'))}</b><span>${esc(iName(p.ind))}</span></div><p>${esc(R(p,'desc')||t('pDesc'))}</p></div></a>`;
-  const visual=p=>p.real==='hmd'?`<div class="win dash img"><img src="img/hmd/hero.webp" alt=""></div>`:p.real==='hm'?'<div class="ph"><img src="img/hm/s-home.webp" alt=""></div><div class="ph"><img src="img/hm/s-call.webp" alt=""></div>':p.type==='mobile'?'<div class="ph"></div><div class="ph"></div>':`<div class="win ${p.type==='dash'?'dash':''}"></div>`;
+  const visual=p=>p.real==='hmd'?`<div class="win dash img"><img src="img/hmd/hero.webp" alt=""></div>`:p.real==='hm'?'<div class="ph"><img src="img/hm/s-home.webp" alt=""></div><div class="ph"><img src="img/hm/s-call.webp" alt=""></div>':p.real==='gv'?'<div class="win dash img"><img src="img/gv/header.webp" alt=""></div>':p.real==='fu'?'<div class="ph"><img src="img/fu/s-home.webp" alt=""></div><div class="ph"><img src="img/fu/s-focus.webp" alt=""></div>':p.type==='mobile'?'<div class="ph"></div><div class="ph"></div>':`<div class="win ${p.type==='dash'?'dash':''}"></div>`;
   const spotlight=p=>{const label=fInd!=='all'&&fType!=='all'?iName(fInd)+' · '+tName(fType):fInd!=='all'?iName(fInd):tName(fType);
     const v=k=>R(p,k);
     return `<a class="spot${p.real?' real':''}" href="${p.href||'case-study.html'}"><div class="txt">
       <div class="topline"><span class="badge">★ ${esc(t('bestIn'))} ${esc(label)}</span><span>${esc(iName(p.ind))} · ${p.year||'2026'}</span></div>
       <div><h3>${esc(v('title')||t('pTitle'))}</h3><p class="sum">${esc(v('sum')||t('sum'))}</p></div>
-      <div class="foot"><div class="client"><b>${esc(v('client')||t('client'))}</b>${esc(v('role')||t('roleLine'))}</div><span class="vbtn">${esc(t('viewCase'))} <i aria-hidden="true">→</i></span></div></div>
+      <div class="foot"><div class="client"><b>${esc(v('client')||t('client'))}</b>${esc(v('role')||t('roleLine'))}</div><span class="vbtn">${esc(t('viewCase'))}</span></div></div>
       <div class="vis" aria-hidden="true"><div class="mock">${visual(p)}</div><div class="kpi k1"><b>${esc(v('k1')||t('kpiV'))}</b><small>${esc(v('k1l')||t('kpiL'))}</small></div><div class="kpi k2"><b>${esc(v('k2')||t('kpiV'))}</b><small>${esc(v('k2l')||t('kpiL2'))}</small></div></div></a>`};
   const grid=document.getElementById('projGrid'), fT=document.getElementById('fType'), fI=document.getElementById('fInd'), fR=document.getElementById('fRes'), fX=document.getElementById('fReset');
   const drawControls=()=>{
-    fT.innerHTML=TYPES.map(([k,lk])=>{const n=PROJECTS.filter(p=>match(p,k,fInd)).length;return `<button type="button" data-t="${k}" aria-pressed="${k===fType}" ${n||k==='all'?'':'disabled'}>${esc(t(lk))} <b>${n}</b></button>`}).join('');
-    fI.innerHTML=INDS.map(([k,lk])=>{const n=PROJECTS.filter(p=>match(p,fType,k)).length;return `<button type="button" data-i="${k}" aria-pressed="${k===fInd}" ${n||k==='all'?'':'disabled'}>${esc(t(lk))}</button>`}).join('');
+    fT.innerHTML=TYPES.filter(([k])=>k==='all'||PROJECTS.some(p=>p.type===k)).map(([k,lk])=>{const n=PROJECTS.filter(p=>match(p,k,fInd)).length;return `<button type="button" data-t="${k}" aria-pressed="${k===fType}" ${n||k==='all'?'':'disabled'}>${esc(t(lk))} <b>${n}</b></button>`}).join('');
+    fI.innerHTML=INDS.filter(([k])=>k==='all'||PROJECTS.some(p=>p.ind===k)).map(([k,lk])=>{const n=PROJECTS.filter(p=>match(p,fType,k)).length;return `<button type="button" data-i="${k}" aria-pressed="${k===fInd}" ${n||k==='all'?'':'disabled'}>${esc(t(lk))}</button>`}).join('');
     const list=PROJECTS.filter(p=>match(p));
     fR.innerHTML=(fType==='all'&&fInd==='all'?t('resAll'):t('resF')).replace('{n}',list.length).replace('{type}',fType==='all'?'':esc(tName(fType))).replace('{ind}',esc(fInd==='all'?t('iAll').toLowerCase():iName(fInd))).replace('{s}',list.length===1?'':'s').replace(/<b>(\d+) <\/b>/,'<b>$1</b>').replace('  ',' ');
     fX.disabled=fType==='all'&&fInd==='all';};
@@ -712,12 +806,12 @@ main{padding-top:var(--navspace)}
   mark('.fb .head > *','',90); mark('.fb-side','left'); mark('.fb-img','zoom',0,120); mark('.fb-body','right',0,200);
   mark('.svc-h > *','',80); mark('.acc details','',110,150);
   mark('#tentang .card','left'); mark('.ab > *','',90,150);
-  mark('.cd > *','',100); mark('.pics i','',140,200);
+  mark('.cd > *','',100); mark('.pics > *','',140,200);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('[data-rv], .flow').forEach(el=>io.observe(el));
 
   // count up 5.0 and 90%
-  const counters=[[document.querySelector('.score'),5,1,''],[document.querySelectorAll('.t-sub')[1],90,0,'%']];
+  const counters=[[document.querySelector('.score'),5,1,''],[document.querySelectorAll('.t-sub')[1],99,0,'%']];
   const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
     const c=counters.find(x=>x[0]===e.target); if(!c||reduce)return; const node=[...c[0].childNodes].find(n=>n.nodeType===3&&/\d/.test(n.textContent)); if(!node)return;
     const tail=node.textContent.replace(/^[\d.]+%?/,''); const t0=performance.now();
